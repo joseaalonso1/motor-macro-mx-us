@@ -1,1 +1,37 @@
 # motor-macro-mx-us
+
+Motor diario de datos de tasas de México y Estados Unidos. Corre en GitHub Actions dos veces por día hábil, consulta fuentes oficiales y publica `docs/data/tasas.json`, que leen los widgets de iPhone.
+
+## Qué calcula
+
+**Diferenciales nominales (México menos Estados Unidos, en puntos base).** Política monetaria (tasa objetivo de Banxico contra el punto medio del rango de la Fed), fondeo a un día (TIIE de fondeo contra EFFR), Cetes 28 contra T-bill a un mes, Cetes 364 contra Treasury a un año y Bono M a 10 años contra Treasury a 10 años. Los Cetes se llevan de base 360 a base 365 para que sean comparables con los rendimientos del Tesoro. Cada par incluye 90 días hábiles de historia.
+
+**Tasas reales ex ante.** De mercado, con el Udibono a 10 años contra el TIPS a 10 años, más las primas de inflación implícitas (breakeven) de cada país. De encuesta, con la ecuación de Fisher exacta sobre la tasa a un año y la inflación esperada a 12 meses: la Encuesta de Banxico para México y la Survey of Professional Forecasters de la Fed de Filadelfia para Estados Unidos.
+
+**Carry ex ante no cubierto a un año.** El diferencial a un año menos la depreciación anualizada del peso que implica la expectativa de tipo de cambio de la Encuesta de Banxico. El carry cubierto no se calcula: por paridad cubierta de tasas es casi cero por construcción.
+
+## Fuentes
+
+| Fuente | Datos | Llave |
+|---|---|---|
+| Banxico SIE | Tasa objetivo, TIIE de fondeo, FIX, Cetes, Bono M 10, Udibono 10, inflación, encuesta de expectativas | `BANXICO_TOKEN` |
+| INEGI, API de indicadores | INPC (contraste de la inflación anual) | `INEGI_TOKEN` |
+| Tesoro de EUA | Curvas nominal y real (CSV público) | No |
+| Fed de Nueva York | EFFR y rango objetivo | No |
+| Fed de Filadelfia | SPF, inflación CPI esperada a un año | No |
+
+## Validación de series
+
+Cada serie de Banxico lleva en `motor/config.py` una palabra que debe aparecer en su título. Si no aparece, el motor la descarta, lo anota en `avisos` y lo registra en `docs/data/series_check.json`. Así una clave equivocada nunca publica un dato falso. Las claves de expectativa de tipo de cambio (`SR14448`, `SR14455`) están marcadas para validarse en la primera corrida.
+
+## Puesta en marcha
+
+1. En github.com, entra a **Settings**, luego **Secrets and variables** y luego **Actions**, y crea `BANXICO_TOKEN` e `INEGI_TOKEN`.
+2. En **Actions**, abre el flujo **motor** y pulsa **Run workflow** para la primera corrida.
+3. Revisa `docs/data/series_check.json` y la lista `avisos` de `docs/data/tasas.json`.
+
+Para probar los cálculos sin red ni llaves: `python -m motor.main --demo`, que escribe en `docs/data/demo/`.
+
+## Lectura desde el widget
+
+`https://raw.githubusercontent.com/joseaalonso1/motor-macro-mx-us/main/docs/data/tasas.json`

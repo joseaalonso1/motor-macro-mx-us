@@ -1,0 +1,62 @@
+# Punto de entrada: descarga todo, calcula y escribe docs/data/tasas.json y docs/data/series_check.json.
+# Uso: python -m motor.main            (con BANXICO_TOKEN e INEGI_TOKEN en el entorno)
+#      python -m motor.main --demo     (datos simulados, sin red, para probar los cálculos)
+import os, sys, json, datetime as dt, pathlib
+import pandas as pd
+from . import config, fuentes, calculos
+
+SALIDA = pathlib.Path(__file__).resolve().parent.parent / "docs" / "data"
+
+
+def demo():
+    # Datos simulados con niveles plausibles para validar la lógica sin red
+    import numpy as np
+    dias = pd.bdate_range(end=pd.Timestamp.today().normalize(), periods=150)
+    base = {"tasa_objetivo": 6.25, "tiie_fondeo": 6.27, "fix": 18.40, "cetes_28": 6.10, "cetes_364": 6.55, "inflacion_anual": 3.8,
+            "effr": 3.88, "fed_min": 3.75, "fed_max": 4.0, "ust_1m": 3.95, "ust_1a": 3.90, "ust_10": 4.87, "tips_10": 2.77}
+    rng = np.random.default_rng(7)
+    filas = [(f, a, b + rng.normal(0, 0.02)) for a, b in base.items() for f in dias]
+    filas += [(f, "bono_m_10", 9.3 + rng.normal(0, .05)) for f in dias[::20]] + [(f, "udibono_10", 4.6) for f in dias[::20]]
+    filas += [(dias[-30], "expect_infl_12m", 3.75), (dias[-30], "expect_fx_cierre", 18.9), (dias[-30], "expect_fx_cierre_sig", 19.3), (dias[-60], "spf_cpi_1a", 2.6)]
+    filas += [(pd.Timestamp(f"{y}-{m:02d}-01"), "inpc_indice", 140 * 1.003 ** ((y - 2025) * 12 + m)) for y in (2025, 2026) for m in range(1, 13)]
+    return pd.DataFrame(filas, columns=["fecha", "alias", "valor"]), [{"fuente": "demo", "valida": True}]
+
+
+def real():
+    # Descarga de todas las fuentes; los tokens solo se leen del entorno
+    hoy = dt.date.today()
+    avisos, revision, partes = [], [], []
+    tb, ti = os.environ.get("BANXICO_TOKEN"), os.environ.get("INEGI_TOKEN")
+    if tb:
+        for grupo in (config.BANXICO, config.BANXICO_FX_EXPECT):
+            try: partes.append(fuentes.banxico(tb, hoy - dt.timedelta(days=500), hoy, grupo, avisos, revision))
+            except Exception as e: avisos.append(f"Banxico: {e}")
+    else: avisos.append("Falta BANXICO_TOKEN: no hay datos de México")
+    if ti: partes.append(fuentes.inegi(ti, avisos))
+    else: avisos.append("Falta INEGI_TOKEN: se omite el INPC del INEGI")
+    partes.append(fuentes.tesoro(config.TESORO_NOMINAL, {"1 Mo": "ust_1m", "1 Yr": "ust_1a", "2 Yr": "ust_2", "10 Yr": "ust_10"}, "nominal", avisos))
+    partes.append(fuentes.tesoro(config.TESORO_REAL, {"10 YR": "tips_10", "5 YR": "tips_5"}, "real", avisos))
+    partes.append(fuentes.nyfed(avisos))
+    partes.append(fuentes.spf(avisos))
+    validas = [p for p in partes if not p.empty]
+    largo = pd.concat(validas, ignore_index=True) if validas else pd.DataFrame(columns=["fecha", "alias", "valor"])
+    return largo, revision, avisos
+
+
+def main():
+    es_demo = "--demo" in sys.argv
+    if es_demo: largo, revision = demo(); avisos = ["Datos simulados: no usar"]
+    else: largo, revision, avisos = real()
+    if largo.empty: sys.exit("Sin datos de ninguna fuente: " + "; ".join(avisos))
+    res = calculos.calcular(largo, dt.date.today(), avisos)
+    salida = {"actualizado": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "demo": es_demo, **res, "avisos": avisos}
+    destino = SALIDA / ("demo" if es_demo else "")
+    destino.mkdir(parents=True, exist_ok=True)
+    (destino / "tasas.json").write_text(json.dumps(salida, ensure_ascii=False, indent=1, default=str))
+    (destino / "series_check.json").write_text(json.dumps(revision, ensure_ascii=False, indent=1))
+    print(f"Escrito {destino/'tasas.json'}; avisos: {len(avisos)}")
+    for a in avisos: print(" -", a)
+
+
+if __name__ == "__main__":
+    main()

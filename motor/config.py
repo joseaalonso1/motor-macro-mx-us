@@ -16,10 +16,10 @@ BANXICO = {
 }
 
 # Expectativa de tipo de cambio de la encuesta de Banxico (cierre del año en curso y del siguiente).
-# Claves por validar en la primera corrida: si el título no menciona "tipo de cambio", se descartan.
+# Claves halladas con motor/descubrir.py: medianas del cierre del año en curso y del siguiente.
 BANXICO_FX_EXPECT = {
-    "SR14448": ("expect_fx_cierre", "cambio"),
-    "SR14455": ("expect_fx_cierre_sig", "cambio"),
+    "SR14770": ("expect_fx_cierre", "cambio al cierre"),
+    "SR14777": ("expect_fx_cierre_sig", "cambio al cierre"),
 }
 
 # INEGI, API de indicadores (BIE): clave -> alias

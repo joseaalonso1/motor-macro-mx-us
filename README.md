@@ -22,7 +22,7 @@ Motor diario de datos de tasas de México y Estados Unidos. Corre en GitHub Acti
 
 ## Validación de series
 
-Cada serie de Banxico lleva en `motor/config.py` una palabra que debe aparecer en su título. Si no aparece, el motor la descarta, lo anota en `avisos` y lo registra en `docs/data/series_check.json`. Así una clave equivocada nunca publica un dato falso. Las claves de expectativa de tipo de cambio (`SR14448`, `SR14455`) están marcadas para validarse en la primera corrida.
+Cada serie de Banxico lleva en `motor/config.py` una palabra que debe aparecer en su título. Si no aparece, el motor la descarta, lo anota en `avisos` y lo registra en `docs/data/series_check.json`. Así una clave equivocada nunca publica un dato falso. Para encontrar claves nuevas por su título existe el flujo manual **descubrir**, que recorre un rango del SIE y guarda las coincidencias en `docs/data/descubrimiento.json`.
 
 ## Puesta en marcha
 

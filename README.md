@@ -15,7 +15,7 @@ Motor diario de datos de tasas de México y Estados Unidos. Corre en GitHub Acti
 | Fuente | Datos | Llave |
 |---|---|---|
 | Banxico SIE | Tasa objetivo, TIIE de fondeo, FIX, Cetes, Bono M 10, Udibono 10, inflación, encuesta de expectativas | `BANXICO_TOKEN` |
-| INEGI, API de indicadores | INPC (contraste de la inflación anual) | `INEGI_TOKEN` |
+| INEGI, API de indicadores | Desocupación (444884), inflación general y subyacente (910406, 910407), PIB (736183) y PIB oportuno (798955) | `INEGI_TOKEN` |
 | Tesoro de EUA | Curvas nominal y real (CSV público) | No |
 | Fed de Nueva York | EFFR y rango objetivo | No |
 | Fed de Filadelfia | SPF, inflación CPI esperada a un año | No |

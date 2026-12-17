@@ -50,16 +50,20 @@ def inegi(token, avisos):
             serie = js["Series"][0]
             # FREQ 4 es trimestral: el número del periodo es el trimestre, se fecha en su primer mes
             trimestral = str(serie.get("FREQ")) == "4"
-            n = 0
+            propias = []
             for o in serie["OBSERVATIONS"]:
                 v = pd.to_numeric(o["OBS_VALUE"], errors="coerce")
                 if pd.isna(v): continue
-                # Validación de rango: un valor fuera de lo plausible indica que la clave cambió de significado
-                if not lo <= v <= hi: raise ValueError(f"valor {v} fuera de rango para {alias}")
                 y, m = o["TIME_PERIOD"].split("/")
                 mes = (int(m) - 1) * 3 + 1 if trimestral else int(m)
-                filas.append((pd.Timestamp(int(y), mes, 1), alias, float(v))); n += 1
-            if n == 0: raise ValueError("serie vacía")
+                f = pd.Timestamp(int(y), mes, 1)
+                # Solo la historia que usa el motor: la de los noventa trae inflación de dos dígitos
+                if f >= pd.Timestamp(config.INICIO_HISTORIA): propias.append((f, alias, float(v)))
+            if not propias: raise ValueError("serie vacía")
+            # Validación de rango sobre el dato más reciente: fuera de lo plausible indica que la clave cambió de significado
+            ultimo_v = max(propias)[2]
+            if not lo <= ultimo_v <= hi: raise ValueError(f"valor {ultimo_v} fuera de rango para {alias}")
+            filas += propias
         except Exception as e:
             # El token del INEGI va en la URL: se borra del mensaje antes de publicarlo
             avisos.append(f"INEGI {clave}: " + str(e).replace(token, "***"))

@@ -1,0 +1,30 @@
+# Flujo manual para encontrar claves del SIE por palabras en su título
+name: descubrir
+on:
+  workflow_dispatch:
+    inputs:
+      prefijo: {default: "SR"}
+      inicio: {default: "14000"}
+      fin: {default: "15000"}
+      palabras: {default: "tipo de cambio,cierre"}
+permissions:
+  contents: write
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - run: |
+          IFS=',' read -ra P <<< "${{ inputs.palabras }}"
+          python -m motor.descubrir "${{ inputs.prefijo }}" "${{ inputs.inicio }}" "${{ inputs.fin }}" "${P[@]}"
+        env:
+          BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
+      - run: |
+          git config user.name "motor-macro"; git config user.email "motor-macro@users.noreply.github.com"
+          git pull -q --rebase origin main
+          git add docs/data/descubrimiento.json
+          git diff --cached --quiet || (git commit -m "descubrimiento de claves" && git push)

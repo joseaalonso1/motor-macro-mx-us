@@ -66,8 +66,11 @@ def calcular(largo, hasta, avisos):
     u = lambda a: ultimo(largo, a)
     v = lambda a: (u(a) or {}).get("valor")
     if "fed_min" in t and "fed_max" in t:
-        t["fed_medio"] = (t["fed_min"] + t["fed_max"]) / 2
-        largo = pd.concat([largo, t["fed_medio"].dropna().rename("valor").rename_axis("fecha").reset_index().assign(alias="fed_medio")])
+        # Punto medio del rango de la Fed con las fechas observadas, no las arrastradas
+        crudo = largo[largo["alias"].isin(["fed_min", "fed_max"])].pivot_table(index="fecha", columns="alias", values="valor").dropna()
+        medio = ((crudo["fed_min"] + crudo["fed_max"]) / 2).rename("valor").rename_axis("fecha").reset_index().assign(alias="fed_medio")
+        largo = pd.concat([largo, medio])
+        t["fed_medio"] = ((t["fed_min"] + t["fed_max"]) / 2)
     pares = [
         par("Política monetaria", "tasa_objetivo", "fed_medio", t, largo, dias, "Tasa objetivo de Banxico contra el punto medio del rango de la Fed"),
         par("Fondeo a un día", "tiie_fondeo", "effr", t, largo, dias, "TIIE de fondeo contra EFFR"),
@@ -100,8 +103,12 @@ def calcular(largo, hasta, avisos):
              "nota": "Sin cobertura. Por paridad cubierta, el carry cubierto es casi cero y no se calcula"}
     # Inflación observada: Banxico y contraste con el índice del INEGI
     inpc = largo[largo["alias"] == "inpc_indice"].sort_values("fecha").set_index("fecha")["valor"]
-    inegi_anual = round((inpc.iloc[-1] / inpc.iloc[-13] - 1) * 100, 2) if len(inpc) > 13 else None
+    # Contraste con el INEGI solo si el índice está al día (menos de 100 días de rezago) y tiene 12 meses previos
+    fresco = not inpc.empty and (pd.Timestamp(hasta) - inpc.index[-1]).days < 100
+    if not inpc.empty and not fresco: avisos.append(f"INEGI: el INPC termina en {inpc.index[-1]:%Y-%m}; la clave del indicador quedó obsoleta")
+    previo = inpc.get(inpc.index[-1] - pd.DateOffset(years=1)) if fresco else None
+    inegi_anual = round((inpc.iloc[-1] / previo - 1) * 100, 2) if previo else None
     indicadores = {"inflacion_anual_mx": u("inflacion_anual"), "inflacion_anual_mx_inegi": inegi_anual,
-                   "inpc_periodo": None if inpc.empty else inpc.index[-1].strftime("%Y-%m"), "fix": u("fix"),
+                   "inpc_periodo": inpc.index[-1].strftime("%Y-%m") if fresco else None, "fix": u("fix"),
                    "fed_rango": [v("fed_min"), v("fed_max")]}
     return {"pares": pares, "reales_mercado": reales_mercado, "reales_encuesta": reales_encuesta, "carry": carry, "indicadores": indicadores}

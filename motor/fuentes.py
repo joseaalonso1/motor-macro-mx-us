@@ -116,12 +116,12 @@ def fred(key, desde, series, avisos):
     return pd.DataFrame(filas, columns=["fecha", "alias", "valor"])
 
 
-def respaldar(largo, respaldo, avisos, rezago=3):
-    # Sustituye una serie primaria por la de FRED si falta o si FRED tiene un dato más de `rezago` días más reciente
+def respaldar(largo, respaldo, avisos, rezago=3, origen="FRED"):
+    # Sustituye una serie principal por la de respaldo si falta o si el respaldo tiene un dato más de `rezago` días más reciente
     salida = [largo]
     for alias in respaldo["alias"].unique():
         prim, alt = largo[largo["alias"] == alias], respaldo[respaldo["alias"] == alias]
         if prim.empty or (alt["fecha"].max() - prim["fecha"].max()).days > rezago:
-            avisos.append(f"{alias}: se usa FRED como respaldo")
+            avisos.append(f"{alias}: se usa {origen} como respaldo")
             salida = [d[d["alias"] != alias] for d in salida] + [alt]
     return pd.concat(salida, ignore_index=True)

@@ -41,7 +41,7 @@ SPF_INFLACION = "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And
 # Días de historia que se publican para cada diferencial
 DIAS_HISTORIA = 90
 
-# FRED (Fed de San Luis), con FRED_API_KEY. Respaldo: si la fuente primaria falla o se atrasa, se usa la serie de FRED.
+# FRED (Fed de San Luis), con FRED_API_KEY. Fuente principal de EUA; si falla o se atrasa, se usa el Tesoro o la NY Fed.
 FRED_URL = "https://api.stlouisfed.org/fred/series/observations?series_id={id}&api_key={key}&file_type=json&observation_start={desde}"
 FRED_RESPALDO = {"DGS1MO": "ust_1m", "DGS1": "ust_1a", "DGS2": "ust_2", "DGS10": "ust_10", "DFII10": "tips_10", "DFII5": "tips_5",
                  "EFFR": "effr", "DFEDTARL": "fed_min", "DFEDTARU": "fed_max"}

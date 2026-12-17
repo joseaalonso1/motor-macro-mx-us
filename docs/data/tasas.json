@@ -1,19 +1,19 @@
 {
- "actualizado": "2026-12-17T02:38:18Z",
+ "actualizado": "2026-12-17T18:29:02Z",
  "demo": false,
  "percentiles": {
   "vol_3m": {
-   "valor": 10.43,
+   "valor": 10.46,
    "percentil": 53,
    "desde": "2019-04",
-   "n": 1939,
-   "mediana": 10.166,
+   "n": 1940,
+   "mediana": 10.17,
    "p10": 6.552,
    "p90": 14.339
   },
   "carry_1a": {
-   "valor": 4.529,
-   "percentil": 88,
+   "valor": 4.344,
+   "percentil": 86,
    "desde": "2019-01",
    "n": 993,
    "mediana": 0.768,
@@ -21,8 +21,8 @@
    "p90": 4.845
   },
   "carry_vol": {
-   "valor": 0.43,
-   "percentil": 89,
+   "valor": 0.42,
+   "percentil": 88,
    "desde": "2019-04",
    "n": 940,
    "mediana": 0.068,
@@ -70,7 +70,7 @@
    },
    "us": {
     "valor": 4.125,
-    "fecha": "2026-12-15",
+    "fecha": "2026-12-16",
     "serie": "fed_medio"
    },
    "diferencial_pb": 212.5,
@@ -450,7 +450,7 @@
    },
    "us": {
     "valor": 4.14,
-    "fecha": "2026-12-15",
+    "fecha": "2026-12-16",
     "serie": "effr"
    },
    "diferencial_pb": 210.0,
@@ -2001,24 +2001,24 @@
   "diferencial_1a": 2.286,
   "depreciacion": {
    "esperado": 19.5,
-   "horizonte_dias": 380,
-   "anualizada": -2.243
+   "horizonte_dias": 379,
+   "anualizada": -2.058
   },
-  "carry_ex_ante": 4.529,
+  "carry_ex_ante": 4.344,
   "nota": "Sin cobertura. Por paridad cubierta, el carry cubierto es casi cero y no se calcula",
   "ajustado_fx": [
    {
     "plazo": "28 días",
     "diferencial": 1.996,
-    "depreciacion": -2.243,
-    "ajustado": 4.239,
+    "depreciacion": -2.058,
+    "ajustado": 4.054,
     "fuente_fx": "encuesta Banxico"
    },
    {
     "plazo": "1 año",
     "diferencial": 2.286,
-    "depreciacion": -2.243,
-    "ajustado": 4.529,
+    "depreciacion": -2.058,
+    "ajustado": 4.344,
     "fuente_fx": "encuesta Banxico"
    },
    {
@@ -2040,16 +2040,16 @@
    "fecha": "2026-11-01"
   },
   "fix": {
-   "valor": 19.966,
-   "fecha": "2026-12-16"
+   "valor": 19.9257,
+   "fecha": "2026-12-17"
   },
   "fed_rango": [
    4.0,
    4.25
   ],
   "sofr": {
-   "valor": 4.2,
-   "fecha": "2026-12-15"
+   "valor": 4.18,
+   "fecha": "2026-12-16"
   },
   "expect_infl_us": {
    "spf_1a": {
@@ -2461,9 +2461,9 @@
    ]
   },
   "us": {
-   "valor": 1.51,
-   "resta": 1.54,
-   "tasa": 3.98,
+   "valor": 1.52,
+   "resta": 1.56,
+   "tasa": 3.99,
    "expectativa": 2.44,
    "mes": "2026-12",
    "historia": [
@@ -2845,7 +2845,7 @@
     },
     {
      "m": "2026-12",
-     "v": 1.51
+     "v": 1.52
     }
    ]
   },
@@ -2857,10 +2857,10 @@
   "nota": "Tasa a un día (promedio del mes) contra la inflación esperada a 12 meses; Fisher exacto, con la resta simple como referencia"
  },
  "volatilidad_fx": {
-  "vol_1m": 10.52,
-  "vol_3m": 10.43,
-  "fecha": "2026-12-16",
-  "carry_vol": 0.43
+  "vol_1m": 10.34,
+  "vol_3m": 10.46,
+  "fecha": "2026-12-17",
+  "carry_vol": 0.42
  },
  "macro": [
   {

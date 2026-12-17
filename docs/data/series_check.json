@@ -1,6 +1,13 @@
 [
  {
   "fuente": "Banxico",
+  "clave": "SF43924",
+  "alias": "udibono_10",
+  "titulo": "Valores gubernamentales                        Resultados de la subasta semanal Tasa de rendimiento                            Udibonos a 10 años (real)",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
   "clave": "SR17692",
   "alias": "igae_indice",
   "titulo": "Indicador global de la actividad económica (IGAE) Base 2018 Serie original Total",
@@ -8,16 +15,9 @@
  },
  {
   "fuente": "Banxico",
-  "clave": "SF43718",
-  "alias": "fix",
-  "titulo": "Tipo de cambio                                          Pesos por dólar E.U.A. Tipo de cambio para solventar obligaciones denominadas en moneda extranjera Fecha de determinación (FIX)",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SF61745",
-  "alias": "tasa_objetivo",
-  "titulo": "Tasa objetivo",
+  "clave": "SF43945",
+  "alias": "cetes_364",
+  "titulo": "Valores gubernamentales                        Resultados de la subasta semanal Tasa de rendimiento                            Cetes a 364 días",
   "valida": true
  },
  {
@@ -36,6 +36,13 @@
  },
  {
   "fuente": "Banxico",
+  "clave": "SF331451",
+  "alias": "tiie_fondeo",
+  "titulo": "TIIE de Fondeo a Un Día Hábil Bancario, Mediana ponderada por volumen",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
   "clave": "SR14195",
   "alias": "expect_infl_12m",
   "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de Inflación para los Próximos 12 Meses (mes t) Cifras en por ciento Inflación general Para los próximos 12 meses (mes t) Mediana",
@@ -50,6 +57,13 @@
  },
  {
   "fuente": "Banxico",
+  "clave": "SF61745",
+  "alias": "tasa_objetivo",
+  "titulo": "Tasa objetivo",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
   "clave": "SP74662",
   "alias": "subyacente_anual",
   "titulo": "Inflación Subyacente (nueva definición) Anual",
@@ -57,23 +71,9 @@
  },
  {
   "fuente": "Banxico",
-  "clave": "SF331451",
-  "alias": "tiie_fondeo",
-  "titulo": "TIIE de Fondeo a Un Día Hábil Bancario, Mediana ponderada por volumen",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SF43945",
-  "alias": "cetes_364",
-  "titulo": "Valores gubernamentales                        Resultados de la subasta semanal Tasa de rendimiento                            Cetes a 364 días",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SF43924",
-  "alias": "udibono_10",
-  "titulo": "Valores gubernamentales                        Resultados de la subasta semanal Tasa de rendimiento                            Udibonos a 10 años (real)",
+  "clave": "SF43718",
+  "alias": "fix",
+  "titulo": "Tipo de cambio                                          Pesos por dólar E.U.A. Tipo de cambio para solventar obligaciones denominadas en moneda extranjera Fecha de determinación (FIX)",
   "valida": true
  },
  {

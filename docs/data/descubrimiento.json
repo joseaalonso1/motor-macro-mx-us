@@ -1,0 +1,107 @@
+[
+ {
+  "clave": "SR14773",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del año en curso (año t) Mínimo",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14772",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del año en curso (año t) Tercer cuartil",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14776",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del siguiente año (año t+1) Media",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14770",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del año en curso (año t) Mediana",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14769",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del año en curso (año t) Media",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14774",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del año en curso (año t) Máximo",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14771",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del año en curso (año t) Primer cuartil",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14775",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del año en curso (año t) Desviación estándar",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14778",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del siguiente año (año t+1) Primer cuartil",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14779",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del siguiente año (año t+1) Tercer cuartil",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14777",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del siguiente año (año t+1) Mediana",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14789",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre dentro de dos años (año t+2) Desviación estándar",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14780",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del siguiente año (año t+1) Mínimo",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14784",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre dentro de dos años (año t+2) Mediana",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14782",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del siguiente año (año t+1) Desviación estándar",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14787",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre dentro de dos años (año t+2) Mínimo",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14788",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre dentro de dos años (año t+2) Máximo",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14786",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre dentro de dos años (año t+2) Tercer cuartil",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14785",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre dentro de dos años (año t+2) Primer cuartil",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14781",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del siguiente año (año t+1) Máximo",
+  "fin": "01/12/2026"
+ },
+ {
+  "clave": "SR14783",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre dentro de dos años (año t+2) Media",
+  "fin": "01/12/2026"
+ }
+]

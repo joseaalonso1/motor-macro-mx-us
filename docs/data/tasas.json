@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T00:18:54Z",
+ "actualizado": "2026-12-17T00:37:05Z",
  "demo": false,
  "pares": [
   {
@@ -14,7 +14,7 @@
    },
    "us": {
     "valor": 4.125,
-    "fecha": "2026-12-15",
+    "fecha": "2026-12-16",
     "serie": "fed_medio"
    },
    "diferencial_pb": 212.5,
@@ -774,13 +774,13 @@
    },
    "us": {
     "valor": 4.3,
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-15",
     "serie": "ust_1m"
    },
    "diferencial_pb": 199.6,
    "historia": [
     {
-     "f": "2026-07-15",
+     "f": "2026-07-14",
      "pb": 264.7
     },
     {
@@ -1153,12 +1153,16 @@
     "serie": "cetes_364"
    },
    "us": {
-    "valor": 4.69,
-    "fecha": "2026-12-16",
+    "valor": 4.67,
+    "fecha": "2026-12-15",
     "serie": "ust_1a"
    },
-   "diferencial_pb": 228.6,
+   "diferencial_pb": 230.6,
    "historia": [
+    {
+     "f": "2026-02-09",
+     "pb": 404.2
+    },
     {
      "f": "2026-02-10",
      "pb": 407.2
@@ -1338,10 +1342,6 @@
     {
      "f": "2026-07-14",
      "pb": 317.9
-    },
-    {
-     "f": "2026-07-15",
-     "pb": 322.9
     },
     {
      "f": "2026-07-23",
@@ -1533,12 +1533,16 @@
     "serie": "bono_m_10"
    },
    "us": {
-    "valor": 4.9,
-    "fecha": "2026-12-16",
+    "valor": 4.84,
+    "fecha": "2026-12-15",
     "serie": "ust_10"
    },
-   "diferencial_pb": 424.0,
+   "diferencial_pb": 430.0,
    "historia": [
+    {
+     "f": "2026-08-03",
+     "pb": 432.0
+    },
     {
      "f": "2026-08-04",
      "pb": 439.0
@@ -1550,10 +1554,6 @@
     {
      "f": "2026-08-06",
      "pb": 433.0
-    },
-    {
-     "f": "2026-08-07",
-     "pb": 437.0
     },
     {
      "f": "2026-08-20",
@@ -1893,11 +1893,11 @@
     },
     {
      "f": "2026-12-16",
-     "pb": 438.0
+     "pb": 444.0
     },
     {
      "f": "2026-12-17",
-     "pb": 424.0
+     "pb": 430.0
     }
    ],
    "nota": "Bono M: tasa de la última subasta, se publica cada 4 semanas"
@@ -1909,18 +1909,18 @@
    "fecha": "2026-12-17"
   },
   "us_tips_10": {
-   "valor": 2.81,
-   "fecha": "2026-12-16"
+   "valor": 2.77,
+   "fecha": "2026-12-15"
   },
-  "diferencial_pb": 171.0,
+  "diferencial_pb": 175.0,
   "breakeven_mx_10": 4.62,
-  "breakeven_us_10": 2.09,
+  "breakeven_us_10": 2.07,
   "nota": "Breakeven incluye prima por riesgo inflacionario y por liquidez; no es expectativa pura"
  },
  "reales_encuesta": {
   "mx": 2.96,
-  "us": 2.2,
-  "diferencial_pb": 76.0,
+  "us": 2.181,
+  "diferencial_pb": 77.9,
   "insumos": {
    "cetes_364": {
     "valor": 6.88,
@@ -1931,8 +1931,8 @@
     "fecha": "2026-11-01"
    },
    "ust_1a": {
-    "valor": 4.69,
-    "fecha": "2026-12-16"
+    "valor": 4.67,
+    "fecha": "2026-12-15"
    },
    "spf_cpi_1a_us": {
     "valor": 2.4361,
@@ -1942,13 +1942,13 @@
   "nota": "Encuesta de Banxico (mensual) y SPF de Filadelfia (trimestral); horizontes no idénticos"
  },
  "carry": {
-  "diferencial_1a": 2.286,
+  "diferencial_1a": 2.306,
   "depreciacion": {
    "esperado": 19.5,
    "horizonte_dias": 380,
    "anualizada": -2.243
   },
-  "carry_ex_ante": 4.529,
+  "carry_ex_ante": 4.549,
   "nota": "Sin cobertura. Por paridad cubierta, el carry cubierto es casi cero y no se calcula"
  },
  "indicadores": {
@@ -1965,7 +1965,29 @@
   "fed_rango": [
    4.0,
    4.25
-  ]
+  ],
+  "sofr": {
+   "valor": 4.2,
+   "fecha": "2026-12-15"
+  },
+  "expect_infl_us": {
+   "spf_1a": {
+    "valor": 2.4361,
+    "fecha": "2026-11-15"
+   },
+   "michigan_1a": {
+    "valor": 4.7,
+    "fecha": "2026-10-01"
+   },
+   "cleveland_1a": {
+    "valor": 3.3146,
+    "fecha": "2026-12-01"
+   },
+   "breakeven_10": {
+    "valor": 2.09,
+    "fecha": "2026-12-16"
+   }
+  }
  },
  "avisos": [
   "INEGI: el INPC termina en 2024-07; la clave del indicador quedó obsoleta"

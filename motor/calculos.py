@@ -60,6 +60,46 @@ def depreciacion_esperada(fx_spot, fecha_spot, expect, expect_sig, avisos):
     return {"esperado": e, "horizonte_dias": d, "anualizada": round(((e / fx_spot["valor"]) ** (365 / d) - 1) * 100, 3)}
 
 
+def mensual(largo, alias, como="mean"):
+    # Serie mensual (inicio de mes) a partir de datos diarios u otros
+    s = largo[largo["alias"] == alias].set_index("fecha")["valor"].sort_index()
+    return s.resample("MS").agg(como).dropna() if not s.empty else s
+
+
+def anual(largo, alias):
+    # Variación a 12 meses de un índice mensual o trimestral, con su periodo
+    s = largo[largo["alias"] == alias].set_index("fecha")["valor"].sort_index()
+    if len(s) < 5: return None
+    previo = s.get(s.index[-1] - pd.DateOffset(years=1))
+    if previo is None or not previo: return None
+    return {"valor": round((s.iloc[-1] / previo - 1) * 100, 2), "fecha": s.index[-1].strftime("%Y-%m-%d")}
+
+
+def ex_ante_politica(largo, tasa, expectativa, desfase):
+    # Tasa real ex ante de política: promedio mensual de la tasa a un día contra la expectativa a 12 meses vigente.
+    # desfase: meses que se recorre la encuesta para usarla solo cuando ya era pública. Fisher exacto y la resta simple
+    i, e = mensual(largo, tasa), mensual(largo, expectativa, "last")
+    if i.empty or e.empty: return None
+    e.index = e.index + pd.DateOffset(months=desfase)
+    df = pd.DataFrame({"i": i}).join(e.rename("pi"), how="left")
+    df["pi"] = df["pi"].ffill(limit=4)
+    df = df.dropna()
+    if df.empty: return None
+    df["real"] = ((1 + df["i"] / 100) / (1 + df["pi"] / 100) - 1) * 100
+    u = df.iloc[-1]
+    return {"valor": round(u["real"], 2), "resta": round(u["i"] - u["pi"], 2), "tasa": round(u["i"], 2), "expectativa": round(u["pi"], 2),
+            "mes": df.index[-1].strftime("%Y-%m"), "historia": [{"m": m.strftime("%Y-%m"), "v": round(v, 2)} for m, v in df["real"].items()]}
+
+
+def volatilidad(largo):
+    # Volatilidad realizada del FIX: desviación de rendimientos logarítmicos diarios, anualizada con 252 días
+    import numpy as np
+    s = largo[largo["alias"] == "fix"].set_index("fecha")["valor"].sort_index()
+    r = np.log(s).diff().dropna()
+    if len(r) < 63: return None
+    return {"vol_1m": round(r.tail(21).std() * np.sqrt(252) * 100, 2), "vol_3m": round(r.tail(63).std() * np.sqrt(252) * 100, 2), "fecha": s.index[-1].strftime("%Y-%m-%d")}
+
+
 def calcular(largo, hasta, avisos):
     # Arma el diccionario completo que se publica como tasas.json
     t, dias = ancho(largo, hasta), 90
@@ -112,4 +152,23 @@ def calcular(largo, hasta, avisos):
                    "inpc_periodo": inpc.index[-1].strftime("%Y-%m") if fresco else None, "fix": u("fix"),
                    "fed_rango": [v("fed_min"), v("fed_max")], "sofr": u("sofr"),
                    "expect_infl_us": {"spf_1a": u("spf_cpi_1a"), "michigan_1a": u("mich_infl_1a"), "cleveland_1a": u("cleveland_infl_1a"), "breakeven_10": u("breakeven_10_fred")}}
-    return {"pares": pares, "reales_mercado": reales_mercado, "reales_encuesta": reales_encuesta, "carry": carry, "indicadores": indicadores}
+    # Tasa real ex ante de política de ambos países: México con la encuesta de Banxico (mensual, desfase de 1 mes);
+    # EUA con la SPF (trimestral, ya fechada a mitad de trimestre, sin desfase adicional)
+    from . import config
+    ex_ante = {"mx": ex_ante_politica(largo, "tiie_fondeo", "expect_infl_12m", 1), "us": ex_ante_politica(largo, "effr", "spf_cpi_1a", 0),
+               "neutral_mx": config.NEUTRAL_MX, "nota": "Tasa a un día (promedio del mes) contra la inflación esperada a 12 meses; Fisher exacto, con la resta simple como referencia"}
+    # Volatilidad realizada del peso y razón carry/volatilidad (con la realizada, la razón sale optimista frente a la implícita)
+    vol = volatilidad(largo)
+    if vol and carry["carry_ex_ante"] is not None: vol["carry_vol"] = round(carry["carry_ex_ante"] / vol["vol_3m"], 2)
+    # Macro lado a lado: México contra EUA en la misma definición, con el periodo de cada dato
+    macro = [
+        {"nombre": "Inflación general anual", "mx": u("inflacion_anual"), "us": anual(largo, "cpi_indice")},
+        {"nombre": "Inflación subyacente anual", "mx": u("subyacente_anual"), "us": anual(largo, "cpi_sub_indice")},
+        {"nombre": "Desempleo", "mx": u("desempleo_mx") or u("desempleo_mx_ocde"), "us": u("desempleo_us")},
+        {"nombre": "Actividad anual (IGAE mensual / PIB EUA trimestral)", "mx": anual(largo, "igae_indice"), "us": anual(largo, "pib_us_indice")},
+    ]
+    extra_us = {"pce_subyacente_anual": anual(largo, "pce_sub_indice"), "nomina_cambio_miles": None}
+    nom = largo[largo["alias"] == "nomina_us"].sort_values("fecha")
+    if len(nom) > 1: extra_us["nomina_cambio_miles"] = {"valor": round(nom["valor"].iloc[-1] - nom["valor"].iloc[-2], 0), "fecha": nom["fecha"].iloc[-1].strftime("%Y-%m-%d")}
+    return {"pares": pares, "reales_mercado": reales_mercado, "reales_encuesta": reales_encuesta, "carry": carry, "indicadores": indicadores,
+            "ex_ante_politica": ex_ante, "volatilidad_fx": vol, "macro": macro, "macro_us_extra": extra_us}

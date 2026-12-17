@@ -19,6 +19,10 @@ def demo():
     filas += [(f, "bono_m_10", 9.3 + rng.normal(0, .05)) for f in dias[::20]] + [(f, "udibono_10", 4.6) for f in dias[::20]]
     filas += [(dias[-30], "expect_infl_12m", 3.75), (dias[-30], "expect_fx_cierre", 18.9), (dias[-30], "expect_fx_cierre_sig", 19.3), (dias[-60], "spf_cpi_1a", 2.6)]
     filas += [(pd.Timestamp(f"{y}-{m:02d}-01"), "inpc_indice", 140 * 1.003 ** ((y - 2025) * 12 + m)) for y in (2025, 2026) for m in range(1, 13)]
+    meses = pd.date_range("2024-01-01", periods=35, freq="MS")
+    filas += [(f, a, 100 * g ** i) for a, g in (("cpi_indice", 1.0025), ("cpi_sub_indice", 1.0026), ("igae_indice", 1.001), ("pce_sub_indice", 1.0022)) for i, f in enumerate(meses)]
+    filas += [(f, "expect_infl_12m", 3.8) for f in meses] + [(f, "desempleo_us", 4.4) for f in meses] + [(f, "nomina_us", 159000 + 120 * i) for i, f in enumerate(meses)]
+    filas += [(f, "pib_us_indice", 23000 * 1.005 ** i) for i, f in enumerate(pd.date_range("2024-01-01", periods=12, freq="QS"))]
     return pd.DataFrame(filas, columns=["fecha", "alias", "valor"]), [{"fuente": "demo", "valida": True}]
 
 
@@ -29,7 +33,7 @@ def real():
     tb, ti = os.environ.get("BANXICO_TOKEN"), os.environ.get("INEGI_TOKEN")
     if tb:
         for grupo in (config.BANXICO, config.BANXICO_FX_EXPECT):
-            try: partes.append(fuentes.banxico(tb, hoy - dt.timedelta(days=500), hoy, grupo, avisos, revision))
+            try: partes.append(fuentes.banxico(tb, dt.date.fromisoformat(config.INICIO_HISTORIA), hoy, grupo, avisos, revision))
             except Exception as e: avisos.append(f"Banxico: {e}")
     else: avisos.append("Falta BANXICO_TOKEN: no hay datos de México")
     if ti: partes.append(fuentes.inegi(ti, avisos))
@@ -41,7 +45,7 @@ def real():
     # EUA: Tesoro y NY Fed como fuente principal (un día más frescos); FRED de respaldo y para series que solo él tiene
     tf = os.environ.get("FRED_API_KEY")
     if tf:
-        desde = hoy - dt.timedelta(days=500)
+        desde = dt.date.fromisoformat(config.INICIO_HISTORIA)
         primario = pd.concat([p for p in partes if not p.empty], ignore_index=True) if any(not p.empty for p in partes) else pd.DataFrame(columns=["fecha", "alias", "valor"])
         alt = fuentes.fred(tf, desde, config.FRED_RESPALDO, avisos)
         partes = [fuentes.respaldar(primario, alt, avisos), fuentes.fred(tf, desde, config.FRED_EXTRA, avisos)]

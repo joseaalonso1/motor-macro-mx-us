@@ -25,6 +25,6 @@ jobs:
           BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
       - run: |
           git config user.name "motor-macro"; git config user.email "motor-macro@users.noreply.github.com"
-          git pull -q --rebase origin main
           git add docs/data/descubrimiento.json
-          git diff --cached --quiet || (git commit -m "descubrimiento de claves" && git push)
+          git diff --cached --quiet || git commit -m "descubrimiento de claves"
+          git pull -q --rebase origin main && git push

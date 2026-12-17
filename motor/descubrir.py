@@ -17,3 +17,4 @@ for i in range(0, len(claves), 20):
 dest = pathlib.Path("docs/data/descubrimiento.json")
 dest.write_text(json.dumps(hallazgos, ensure_ascii=False, indent=1))
 print(len(hallazgos), "series encontradas")
+for h in hallazgos: print(h["clave"], h["fin"], h["titulo"][:200])

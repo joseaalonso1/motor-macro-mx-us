@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T00:16:29Z",
+ "actualizado": "2026-12-17T00:18:54Z",
  "demo": false,
  "pares": [
   {
@@ -14,7 +14,7 @@
    },
    "us": {
     "valor": 4.125,
-    "fecha": "2026-12-17",
+    "fecha": "2026-12-15",
     "serie": "fed_medio"
    },
    "diferencial_pb": 212.5,
@@ -1943,8 +1943,12 @@
  },
  "carry": {
   "diferencial_1a": 2.286,
-  "depreciacion": null,
-  "carry_ex_ante": null,
+  "depreciacion": {
+   "esperado": 19.5,
+   "horizonte_dias": 380,
+   "anualizada": -2.243
+  },
+  "carry_ex_ante": 4.529,
   "nota": "Sin cobertura. Por paridad cubierta, el carry cubierto es casi cero y no se calcula"
  },
  "indicadores": {
@@ -1952,8 +1956,8 @@
    "valor": 3.88,
    "fecha": "2026-11-01"
   },
-  "inflacion_anual_mx_inegi": 6.07,
-  "inpc_periodo": "2024-07",
+  "inflacion_anual_mx_inegi": null,
+  "inpc_periodo": null,
   "fix": {
    "valor": 19.966,
    "fecha": "2026-12-16"
@@ -1964,7 +1968,6 @@
   ]
  },
  "avisos": [
-  "Banxico SR14455 descartada: el título 'Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Pronósticos de la Variación Porcentual Real Anual del PIB en el Año Indicado Cifras en por ciento Siguiente año (año t+1) Mediana' no contiene 'cambio'",
-  "Banxico SR14448 descartada: el título 'Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Pronósticos de la Variación Porcentual Real Anual del PIB en el Año Indicado Cifras en por ciento Año en curso  (año t) Mediana' no contiene 'cambio'"
+  "INEGI: el INPC termina en 2024-07; la clave del indicador quedó obsoleta"
  ]
 }

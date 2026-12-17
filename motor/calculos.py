@@ -3,7 +3,7 @@
 import pandas as pd
 
 # Días de arrastre permitidos: las series de subasta se publican cada 4 semanas, las diarias no deben arrastrarse
-ARRASTRE = {"bono_m_10": 35, "udibono_10": 35, "expect_infl_12m": 45, "expect_fx_cierre": 45, "expect_fx_cierre_sig": 45,
+ARRASTRE = {"bono_m_10": 60, "udibono_10": 60, "expect_infl_12m": 45, "expect_fx_cierre": 45, "expect_fx_cierre_sig": 45,
             "spf_cpi_1a": 100, "inflacion_anual": 45, "inpc_indice": 45}
 
 

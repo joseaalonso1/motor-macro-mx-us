@@ -111,6 +111,43 @@ def volatilidad(largo):
     return {"vol_1m": round(r.tail(21).std() * np.sqrt(252) * 100, 2), "vol_3m": round(r.tail(63).std() * np.sqrt(252) * 100, 2), "fecha": s.index[-1].strftime("%Y-%m-%d")}
 
 
+def percentiles(largo, t, actuales):
+    # Percentil de cada indicador frente a su propia historia diaria desde INICIO_HISTORIA (proporción de días con valor menor o igual)
+    import numpy as np
+    from . import config
+    ini = pd.Timestamp(config.INICIO_HISTORIA)
+    col = lambda c: t[c] if c in t.columns else pd.Series(dtype=float, index=t.index)
+    series = {}
+    # Volatilidad realizada a 3 meses del FIX, en ventana móvil de 63 días hábiles
+    fx = largo[largo["alias"] == "fix"].set_index("fecha")["valor"].sort_index()
+    fx = fx[~fx.index.duplicated(keep="last")]
+    series["vol_3m"] = np.log(fx).diff().rolling(63).std() * np.sqrt(252) * 100
+    series["breakeven_mx_10"] = col("bono_m_10") - col("udibono_10")
+    series["breakeven_us_10"] = col("ust_10") - col("tips_10")
+    if "fed_medio" in t.columns: series["politica_pb"] = (col("tasa_objetivo") - col("fed_medio")) * 100
+    # Carry ex ante a 1 año: diferencial Cetes 364 (base 365) menos depreciación anualizada de la encuesta, con la misma regla de horizonte
+    f = t.index.to_series()
+    cierre = pd.to_datetime(f.dt.year.astype(str) + "-12-31")
+    d1 = (cierre - f).dt.days
+    usa_sig = d1 < 90
+    e = col("expect_fx_cierre").where(~usa_sig, col("expect_fx_cierre_sig"))
+    d = d1.where(~usa_sig, d1 + 365)
+    dep = ((e / col("fix")) ** (365 / d) - 1) * 100
+    carry = col("cetes_364") * 365 / 360 - col("ust_1a") - dep
+    series["carry_1a"] = carry
+    vol = series["vol_3m"].reindex(t.index)
+    series["carry_vol"] = carry / vol
+    out = {}
+    for k, v in actuales.items():
+        h = series.get(k)
+        if v is None or h is None: continue
+        h = h[h.index >= ini].replace([np.inf, -np.inf], np.nan).dropna()
+        if len(h) < 250: continue
+        out[k] = {"valor": round(v, 3), "percentil": int(round((h <= v).mean() * 100)), "desde": h.index[0].strftime("%Y-%m"),
+                  "n": int(len(h)), "mediana": round(float(h.median()), 3), "p10": round(float(h.quantile(.1)), 3), "p90": round(float(h.quantile(.9)), 3)}
+    return out
+
+
 def calcular(largo, hasta, avisos):
     # Arma el diccionario completo que se publica como tasas.json
     t, dias = ancho(largo, hasta), 90
@@ -198,5 +235,9 @@ def calcular(largo, hasta, avisos):
     extra_us = {"pce_subyacente_anual": anual(largo, "pce_sub_indice"), "nomina_cambio_miles": None}
     nom = largo[largo["alias"] == "nomina_us"].sort_values("fecha")
     if len(nom) > 1: extra_us["nomina_cambio_miles"] = {"valor": round(nom["valor"].iloc[-1] - nom["valor"].iloc[-2], 0), "fecha": nom["fecha"].iloc[-1].strftime("%Y-%m-%d")}
-    return {"pares": pares, "reales_mercado": reales_mercado, "reales_encuesta": reales_encuesta, "carry": carry, "indicadores": indicadores,
+    rmk = reales_mercado
+    pct = percentiles(largo, t, {"vol_3m": (vol or {}).get("vol_3m"), "carry_1a": carry["carry_ex_ante"], "carry_vol": (vol or {}).get("carry_vol"),
+                                 "breakeven_mx_10": rmk["breakeven_mx_10"], "breakeven_us_10": rmk["breakeven_us_10"],
+                                 "politica_pb": None if v("tasa_objetivo") is None or v("fed_medio") is None else (v("tasa_objetivo") - v("fed_medio")) * 100})
+    return {"percentiles": pct, "pares": pares, "reales_mercado": reales_mercado, "reales_encuesta": reales_encuesta, "carry": carry, "indicadores": indicadores,
             "ex_ante_politica": ex_ante, "volatilidad_fx": vol, "macro": macro, "macro_us_extra": extra_us}

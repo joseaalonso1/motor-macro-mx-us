@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T01:48:03Z",
+ "actualizado": "2026-12-17T02:08:34Z",
  "demo": false,
  "pares": [
   {
@@ -1949,7 +1949,30 @@
    "anualizada": -2.243
   },
   "carry_ex_ante": 4.529,
-  "nota": "Sin cobertura. Por paridad cubierta, el carry cubierto es casi cero y no se calcula"
+  "nota": "Sin cobertura. Por paridad cubierta, el carry cubierto es casi cero y no se calcula",
+  "ajustado_fx": [
+   {
+    "plazo": "28 días",
+    "diferencial": 1.996,
+    "depreciacion": -2.243,
+    "ajustado": 4.239,
+    "fuente_fx": "encuesta Banxico"
+   },
+   {
+    "plazo": "1 año",
+    "diferencial": 2.286,
+    "depreciacion": -2.243,
+    "ajustado": 4.529,
+    "fuente_fx": "encuesta Banxico"
+   },
+   {
+    "plazo": "10 años",
+    "diferencial": 4.24,
+    "depreciacion": 2.53,
+    "ajustado": 1.71,
+    "fuente_fx": "breakevens, PPP relativa"
+   }
+  ]
  },
  "indicadores": {
   "inflacion_anual_mx": {
@@ -2774,6 +2797,7 @@
    1.8,
    3.4
   ],
+  "neutral_us": 1.4,
   "nota": "Tasa a un día (promedio del mes) contra la inflación esperada a 12 meses; Fisher exacto, con la resta simple como referencia"
  },
  "volatilidad_fx": {
@@ -2787,53 +2811,61 @@
    "nombre": "Inflación general anual",
    "mx": {
     "valor": 3.88,
-    "fecha": "2026-11-01"
+    "fecha": "2026-11-01",
+    "previo": 3.75,
+    "fecha_previo": "2026-10-01"
    },
    "us": {
     "valor": 3.73,
-    "fecha": "2026-11-01"
+    "fecha": "2026-11-01",
+    "previo": 3.72,
+    "fecha_previo": "2026-09-01"
    }
   },
   {
    "nombre": "Inflación subyacente anual",
    "mx": {
     "valor": 3.65,
-    "fecha": "2026-11-01"
+    "fecha": "2026-11-01",
+    "previo": 3.8,
+    "fecha_previo": "2026-10-01"
    },
    "us": {
     "valor": 2.93,
-    "fecha": "2026-11-01"
+    "fecha": "2026-11-01",
+    "previo": 2.57,
+    "fecha_previo": "2026-09-01"
    }
   },
   {
    "nombre": "Desempleo",
    "mx": {
-    "valor": 2.9793,
-    "fecha": "2026-10-01"
+    "valor": 2.98,
+    "fecha": "2026-10-01",
+    "previo": 2.67,
+    "fecha_previo": "2026-09-01"
    },
    "us": {
     "valor": 4.0,
-    "fecha": "2026-11-01"
+    "fecha": "2026-11-01",
+    "previo": 4.1,
+    "fecha_previo": "2026-10-01"
    }
   },
   {
-   "nombre": "PIB anual (trimestral, desestacionalizado)",
+   "nombre": "PIB anual",
    "mx": {
-    "valor": 3.2725,
-    "fecha": "2026-07-01"
+    "valor": 3.27,
+    "fecha": "2026-07-01",
+    "previo": 2.1,
+    "fecha_previo": "2026-04-01"
    },
    "us": {
     "valor": 2.29,
-    "fecha": "2026-07-01"
+    "fecha": "2026-07-01",
+    "previo": 2.19,
+    "fecha_previo": "2026-04-01"
    }
-  },
-  {
-   "nombre": "Actividad anual (IGAE mensual)",
-   "mx": {
-    "valor": 3.02,
-    "fecha": "2026-09-01"
-   },
-   "us": null
   }
  ],
  "macro_us_extra": {

@@ -62,3 +62,5 @@ FRED_EXTRA = {"MICH": "mich_infl_1a", "EXPINF1YR": "cleveland_infl_1a", "T10YIE"
 INICIO_HISTORIA = "2019-01-01"
 # Rango de tasa neutral real de México que usa el análisis de referencia (por confirmar su fuente)
 NEUTRAL_MX = [1.8, 3.4]
+# Neutral real de EUA: mediana de largo plazo de la tasa de fondos federales del SEP (dic 2026: 3.4) menos la meta de inflación (2.0)
+NEUTRAL_US = 1.4

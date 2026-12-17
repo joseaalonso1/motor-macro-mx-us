@@ -75,6 +75,17 @@ def anual(largo, alias):
     return {"valor": round((s.iloc[-1] / previo - 1) * 100, 2), "fecha": s.index[-1].strftime("%Y-%m-%d")}
 
 
+def con_previo(largo, alias, variacion=False):
+    # Último dato y el inmediato anterior de la misma serie (nivel, o variación a 12 meses si es un índice)
+    s = largo[largo["alias"] == alias].set_index("fecha")["valor"].sort_index()
+    s = s[~s.index.duplicated(keep="last")]
+    if variacion:
+        s = ((s / s.shift(freq=pd.DateOffset(years=1)).reindex(s.index) - 1) * 100).dropna()
+    if len(s) < 2: return None
+    return {"valor": round(float(s.iloc[-1]), 2), "fecha": s.index[-1].strftime("%Y-%m-%d"),
+            "previo": round(float(s.iloc[-2]), 2), "fecha_previo": s.index[-2].strftime("%Y-%m-%d")}
+
+
 def ex_ante_politica(largo, tasa, expectativa, desfase):
     # Tasa real ex ante de política: promedio mensual de la tasa a un día contra la expectativa a 12 meses vigente.
     # desfase: meses que se recorre la encuesta para usarla solo cuando ya era pública. Fisher exacto y la resta simple
@@ -141,6 +152,18 @@ def calcular(largo, hasta, avisos):
     carry = {"diferencial_1a": None if dif1 is None else round(dif1, 3), "depreciacion": dep,
              "carry_ex_ante": None if dif1 is None or dep is None else round(dif1 - dep["anualizada"], 3),
              "nota": "Sin cobertura. Por paridad cubierta, el carry cubierto es casi cero y no se calcula"}
+    # Diferencial ajustado por tipo de cambio por plazo (paridad descubierta ex ante):
+    # corto y 1 año restan la depreciación anualizada de la encuesta; 10 años resta la diferencia de breakevens (PPP relativa)
+    dif28 = None if v("cetes_28") is None or v("ust_1m") is None else a_365(v("cetes_28")) - v("ust_1m")
+    dif10 = None if v("bono_m_10") is None or v("ust_10") is None else v("bono_m_10") - v("ust_10")
+    be = None if None in (v("bono_m_10"), v("udibono_10"), v("ust_10"), v("tips_10")) else (v("bono_m_10") - v("udibono_10")) - (v("ust_10") - v("tips_10"))
+    da = None if dep is None else dep["anualizada"]
+    r3 = lambda x: None if x is None else round(x, 3)
+    carry["ajustado_fx"] = [
+        {"plazo": "28 días", "diferencial": r3(dif28), "depreciacion": r3(da), "ajustado": r3(None if dif28 is None or da is None else dif28 - da), "fuente_fx": "encuesta Banxico"},
+        {"plazo": "1 año", "diferencial": r3(dif1), "depreciacion": r3(da), "ajustado": r3(None if dif1 is None or da is None else dif1 - da), "fuente_fx": "encuesta Banxico"},
+        {"plazo": "10 años", "diferencial": r3(dif10), "depreciacion": r3(be), "ajustado": r3(None if dif10 is None or be is None else dif10 - be), "fuente_fx": "breakevens, PPP relativa"},
+    ]
     # Inflación observada: el INEGI es la fuente oficial; Banxico (SIE) queda como respaldo
     infl = u("inflacion_anual_inegi") or u("inflacion_anual")
     sub = u("subyacente_anual_inegi") or u("subyacente_anual")
@@ -151,7 +174,7 @@ def calcular(largo, hasta, avisos):
     # EUA con la SPF (trimestral, ya fechada a mitad de trimestre, sin desfase adicional)
     from . import config
     ex_ante = {"mx": ex_ante_politica(largo, "tiie_fondeo", "expect_infl_12m", 1), "us": ex_ante_politica(largo, "effr", "spf_cpi_1a", 0),
-               "neutral_mx": config.NEUTRAL_MX, "nota": "Tasa a un día (promedio del mes) contra la inflación esperada a 12 meses; Fisher exacto, con la resta simple como referencia"}
+               "neutral_mx": config.NEUTRAL_MX, "neutral_us": config.NEUTRAL_US, "nota": "Tasa a un día (promedio del mes) contra la inflación esperada a 12 meses; Fisher exacto, con la resta simple como referencia"}
     # Volatilidad realizada del peso y razón carry/volatilidad (con la realizada, la razón sale optimista frente a la implícita)
     vol = volatilidad(largo)
     if vol and carry["carry_ex_ante"] is not None: vol["carry_vol"] = round(carry["carry_ex_ante"] / vol["vol_3m"], 2)
@@ -159,12 +182,18 @@ def calcular(largo, hasta, avisos):
     # PIB de México: la estimación oportuna sustituye a la cifra completa solo cuando cubre un trimestre más reciente
     pib, pib_op = u("pib_mx_anual"), u("pib_mx_oportuno_anual")
     if pib_op and (not pib or pib_op["fecha"] > pib["fecha"]): pib = dict(pib_op, oportuno=True)
+    # Macro de cada país contra su dato anterior (la diferencia MX menos EUA en estos datos dice poco)
+    pib_mx = con_previo(largo, "pib_mx_anual")
+    op = u("pib_mx_oportuno_anual")
+    if op and (not pib_mx or op["fecha"] > pib_mx["fecha"]):
+        pib_mx = {**op, "oportuno": True, "previo": pib_mx["valor"] if pib_mx else None, "fecha_previo": pib_mx["fecha"] if pib_mx else None}
+    infl_mx = con_previo(largo, "inflacion_anual_inegi") or con_previo(largo, "inflacion_anual")
+    sub_mx = con_previo(largo, "subyacente_anual_inegi") or con_previo(largo, "subyacente_anual")
     macro = [
-        {"nombre": "Inflación general anual", "mx": infl, "us": anual(largo, "cpi_indice")},
-        {"nombre": "Inflación subyacente anual", "mx": sub, "us": anual(largo, "cpi_sub_indice")},
-        {"nombre": "Desempleo", "mx": u("desempleo_mx") or u("desempleo_mx_ocde"), "us": u("desempleo_us")},
-        {"nombre": "PIB anual (trimestral, desestacionalizado)", "mx": pib, "us": anual(largo, "pib_us_indice")},
-        {"nombre": "Actividad anual (IGAE mensual)", "mx": anual(largo, "igae_indice"), "us": None},
+        {"nombre": "Inflación general anual", "mx": infl_mx, "us": con_previo(largo, "cpi_indice", True)},
+        {"nombre": "Inflación subyacente anual", "mx": sub_mx, "us": con_previo(largo, "cpi_sub_indice", True)},
+        {"nombre": "Desempleo", "mx": con_previo(largo, "desempleo_mx"), "us": con_previo(largo, "desempleo_us")},
+        {"nombre": "PIB anual", "mx": pib_mx, "us": con_previo(largo, "pib_us_indice", True)},
     ]
     extra_us = {"pce_subyacente_anual": anual(largo, "pce_sub_indice"), "nomina_cambio_miles": None}
     nom = largo[largo["alias"] == "nomina_us"].sort_values("fecha")

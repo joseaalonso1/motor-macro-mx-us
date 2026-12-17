@@ -38,6 +38,14 @@ def real():
     partes.append(fuentes.tesoro(config.TESORO_REAL, {"10 YR": "tips_10", "5 YR": "tips_5"}, "real", avisos))
     partes.append(fuentes.nyfed(avisos))
     partes.append(fuentes.spf(avisos))
+    # FRED: respaldo de las series de EUA y series adicionales de expectativas
+    tf = os.environ.get("FRED_API_KEY")
+    if tf:
+        desde = hoy - dt.timedelta(days=500)
+        primario = pd.concat([p for p in partes if not p.empty], ignore_index=True) if any(not p.empty for p in partes) else pd.DataFrame(columns=["fecha", "alias", "valor"])
+        alt = fuentes.fred(tf, desde, config.FRED_RESPALDO, avisos)
+        partes = [fuentes.respaldar(primario, alt, avisos), fuentes.fred(tf, desde, config.FRED_EXTRA, avisos)]
+    else: avisos.append("Sin FRED_API_KEY: no hay respaldo de FRED")
     validas = [p for p in partes if not p.empty]
     largo = pd.concat(validas, ignore_index=True) if validas else pd.DataFrame(columns=["fecha", "alias", "valor"])
     return largo, revision, avisos

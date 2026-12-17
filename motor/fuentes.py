@@ -100,3 +100,28 @@ def spf(avisos):
     # Fecha de la encuesta: primer día del trimestre de levantamiento
     x["fecha"] = pd.to_datetime(dict(year=x["YEAR"].astype(int), month=(x["QUARTER"].astype(int) - 1) * 3 + 2, day=15))
     return pd.DataFrame({"fecha": x["fecha"], "alias": "spf_cpi_1a", "valor": x[col].astype(float)})
+
+
+def fred(key, desde, series, avisos):
+    # Observaciones de FRED; el valor "." es dato faltante. La llave va en la URL: se borra de cualquier error
+    filas = []
+    for sid, alias in series.items():
+        try:
+            js = _get(config.FRED_URL.format(id=sid, key=key, desde=f"{desde:%Y-%m-%d}")).json()
+            for o in js.get("observations", []):
+                v = pd.to_numeric(o["value"], errors="coerce")
+                if pd.notna(v): filas.append((pd.to_datetime(o["date"]), alias, float(v)))
+        except Exception as e:
+            avisos.append(f"FRED {sid}: " + str(e).replace(key, "***"))
+    return pd.DataFrame(filas, columns=["fecha", "alias", "valor"])
+
+
+def respaldar(largo, respaldo, avisos, rezago=3):
+    # Sustituye una serie primaria por la de FRED si falta o si FRED tiene un dato más de `rezago` días más reciente
+    salida = [largo]
+    for alias in respaldo["alias"].unique():
+        prim, alt = largo[largo["alias"] == alias], respaldo[respaldo["alias"] == alias]
+        if prim.empty or (alt["fecha"].max() - prim["fecha"].max()).days > rezago:
+            avisos.append(f"{alias}: se usa FRED como respaldo")
+            salida = [d[d["alias"] != alias] for d in salida] + [alt]
+    return pd.concat(salida, ignore_index=True)

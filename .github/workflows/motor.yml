@@ -27,6 +27,7 @@ jobs:
         env:
           BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
           INEGI_TOKEN: ${{ secrets.INEGI_TOKEN }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       # Solo hace commit si cambió algún dato
       - run: |
           git config user.name "motor-macro"

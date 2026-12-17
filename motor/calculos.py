@@ -110,5 +110,6 @@ def calcular(largo, hasta, avisos):
     inegi_anual = round((inpc.iloc[-1] / previo - 1) * 100, 2) if previo else None
     indicadores = {"inflacion_anual_mx": u("inflacion_anual"), "inflacion_anual_mx_inegi": inegi_anual,
                    "inpc_periodo": inpc.index[-1].strftime("%Y-%m") if fresco else None, "fix": u("fix"),
-                   "fed_rango": [v("fed_min"), v("fed_max")]}
+                   "fed_rango": [v("fed_min"), v("fed_max")], "sofr": u("sofr"),
+                   "expect_infl_us": {"spf_1a": u("spf_cpi_1a"), "michigan_1a": u("mich_infl_1a"), "cleveland_1a": u("cleveland_infl_1a"), "breakeven_10": u("breakeven_10_fred")}}
     return {"pares": pares, "reales_mercado": reales_mercado, "reales_encuesta": reales_encuesta, "carry": carry, "indicadores": indicadores}

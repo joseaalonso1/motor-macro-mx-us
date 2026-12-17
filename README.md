@@ -19,6 +19,7 @@ Motor diario de datos de tasas de México y Estados Unidos. Corre en GitHub Acti
 | Tesoro de EUA | Curvas nominal y real (CSV público) | No |
 | Fed de Nueva York | EFFR y rango objetivo | No |
 | Fed de Filadelfia | SPF, inflación CPI esperada a un año | No |
+| FRED (Fed de San Luis) | Respaldo de todas las series de EUA; Michigan, Cleveland Fed, breakeven 10 años y SOFR | `FRED_API_KEY` |
 
 ## Validación de series
 

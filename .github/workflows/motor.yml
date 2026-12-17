@@ -33,4 +33,4 @@ jobs:
           git config user.name "motor-macro"
           git config user.email "motor-macro@users.noreply.github.com"
           git add docs/data/tasas.json docs/data/series_check.json
-          git diff --cached --quiet || (git commit -m "datos $(date -u +%Y-%m-%dT%H:%MZ)" && git push)
+          git diff --cached --quiet || (git commit -m "datos $(date -u +%Y-%m-%dT%H:%MZ)" && git pull -q --rebase origin main && git push)

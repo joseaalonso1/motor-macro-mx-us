@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T01:46:41Z",
+ "actualizado": "2026-12-17T01:48:03Z",
  "demo": false,
  "pares": [
   {
@@ -2846,8 +2846,5 @@
    "fecha": "2026-11-01"
   }
  },
- "avisos": [
-  "INEGI 910406: valor 30.6 fuera de rango para inflacion_anual_inegi",
-  "INEGI 910407: valor 30.74 fuera de rango para subyacente_anual_inegi"
- ]
+ "avisos": []
 }

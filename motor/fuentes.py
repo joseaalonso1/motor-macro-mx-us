@@ -41,7 +41,12 @@ def inegi(token, avisos):
     filas = []
     for clave, alias in config.INEGI.items():
         try:
-            js = _get(config.INEGI_URL.format(id=clave, token=token)).json()
+            js = None
+            # Prueba el formato actual y, si falla, el anterior
+            for url in config.INEGI_URLS:
+                try: js = _get(url.format(id=clave, token=token)).json(); break
+                except Exception as e1: err = e1
+            if js is None: raise err
             for o in js["Series"][0]["OBSERVATIONS"]:
                 v = pd.to_numeric(o["OBS_VALUE"], errors="coerce")
                 if pd.notna(v): filas.append((pd.to_datetime(o["TIME_PERIOD"].replace("/", "-") + "-01"), alias, float(v)))

@@ -26,7 +26,11 @@ BANXICO_FX_EXPECT = {
 INEGI = {
     "628194": "inpc_indice",
 }
-INEGI_URL = "https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR/{id}/es/0700/false/BIE/2.0/{token}?type=json"
+# Formatos del INEGI: el actual (fuente BIE-BISE, área 00) y el anterior (BIE, área 0700) como respaldo
+INEGI_URLS = [
+    "https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR/{id}/es/00/false/BIE-BISE/2.0/{token}?type=json",
+    "https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR/{id}/es/0700/false/BIE/2.0/{token}?type=json",
+]
 
 # Estados Unidos: fuentes públicas sin llave
 TESORO_NOMINAL = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv"

@@ -124,4 +124,7 @@ def respaldar(largo, respaldo, avisos, rezago=3, origen="FRED"):
         if prim.empty or (alt["fecha"].max() - prim["fecha"].max()).days > rezago:
             avisos.append(f"{alias}: se usa {origen} como respaldo")
             salida = [d[d["alias"] != alias] for d in salida] + [alt]
+        else:
+            # La fuente principal manda; el respaldo solo completa las fechas anteriores a su primer dato (historia larga)
+            salida.append(alt[alt["fecha"] < prim["fecha"].min()])
     return pd.concat(salida, ignore_index=True)

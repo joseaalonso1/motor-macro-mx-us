@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T01:24:54Z",
+ "actualizado": "2026-12-17T01:46:41Z",
  "demo": false,
  "pares": [
   {
@@ -1956,8 +1956,10 @@
    "valor": 3.88,
    "fecha": "2026-11-01"
   },
-  "inflacion_anual_mx_inegi": null,
-  "inpc_periodo": null,
+  "inflacion_anual_mx_banxico": {
+   "valor": 3.88,
+   "fecha": "2026-11-01"
+  },
   "fix": {
    "valor": 19.966,
    "fecha": "2026-12-16"
@@ -2805,22 +2807,33 @@
   },
   {
    "nombre": "Desempleo",
-   "mx": null,
+   "mx": {
+    "valor": 2.9793,
+    "fecha": "2026-10-01"
+   },
    "us": {
     "valor": 4.0,
     "fecha": "2026-11-01"
    }
   },
   {
-   "nombre": "Actividad anual (IGAE mensual / PIB EUA trimestral)",
+   "nombre": "PIB anual (trimestral, desestacionalizado)",
    "mx": {
-    "valor": 3.02,
-    "fecha": "2026-09-01"
+    "valor": 3.2725,
+    "fecha": "2026-07-01"
    },
    "us": {
     "valor": 2.29,
     "fecha": "2026-07-01"
    }
+  },
+  {
+   "nombre": "Actividad anual (IGAE mensual)",
+   "mx": {
+    "valor": 3.02,
+    "fecha": "2026-09-01"
+   },
+   "us": null
   }
  ],
  "macro_us_extra": {
@@ -2834,6 +2847,7 @@
   }
  },
  "avisos": [
-  "INEGI: el INPC termina en 2024-07; la clave del indicador quedó obsoleta"
+  "INEGI 910406: valor 30.6 fuera de rango para inflacion_anual_inegi",
+  "INEGI 910407: valor 30.74 fuera de rango para subyacente_anual_inegi"
  ]
 }

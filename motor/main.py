@@ -38,15 +38,14 @@ def real():
     partes.append(fuentes.tesoro(config.TESORO_REAL, {"10 YR": "tips_10", "5 YR": "tips_5"}, "real", avisos))
     partes.append(fuentes.nyfed(avisos))
     partes.append(fuentes.spf(avisos))
-    # FRED como fuente principal de EUA; Tesoro y NY Fed quedan de respaldo si FRED falla o se atrasa
+    # EUA: Tesoro y NY Fed como fuente principal (un día más frescos); FRED de respaldo y para series que solo él tiene
     tf = os.environ.get("FRED_API_KEY")
     if tf:
         desde = hoy - dt.timedelta(days=500)
-        resto = pd.concat([p for p in partes if not p.empty], ignore_index=True) if any(not p.empty for p in partes) else pd.DataFrame(columns=["fecha", "alias", "valor"])
-        eua = resto["alias"].isin(config.FRED_RESPALDO.values())
-        principal = fuentes.fred(tf, desde, config.FRED_RESPALDO, avisos)
-        partes = [resto[~eua], fuentes.respaldar(principal, resto[eua], avisos, origen="la fuente oficial directa"), fuentes.fred(tf, desde, config.FRED_EXTRA, avisos)]
-    else: avisos.append("Sin FRED_API_KEY: EUA se toma directo del Tesoro y la NY Fed")
+        primario = pd.concat([p for p in partes if not p.empty], ignore_index=True) if any(not p.empty for p in partes) else pd.DataFrame(columns=["fecha", "alias", "valor"])
+        alt = fuentes.fred(tf, desde, config.FRED_RESPALDO, avisos)
+        partes = [fuentes.respaldar(primario, alt, avisos), fuentes.fred(tf, desde, config.FRED_EXTRA, avisos)]
+    else: avisos.append("Sin FRED_API_KEY: no hay respaldo de FRED")
     validas = [p for p in partes if not p.empty]
     largo = pd.concat(validas, ignore_index=True) if validas else pd.DataFrame(columns=["fecha", "alias", "valor"])
     return largo, revision, avisos

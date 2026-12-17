@@ -15,11 +15,14 @@ def demo():
     base = {"tasa_objetivo": 6.25, "tiie_fondeo": 6.27, "fix": 18.40, "cetes_28": 6.10, "cetes_364": 6.55, "inflacion_anual": 3.8,
             "effr": 3.88, "fed_min": 3.75, "fed_max": 4.0, "ust_1m": 3.95, "ust_1a": 3.90, "ust_10": 4.87, "tips_10": 2.77}
     rng = np.random.default_rng(7)
+    meses = pd.date_range("2024-01-01", periods=35, freq="MS")
     filas = [(f, a, b + rng.normal(0, 0.02)) for a, b in base.items() for f in dias]
     filas += [(f, "bono_m_10", 9.3 + rng.normal(0, .05)) for f in dias[::20]] + [(f, "udibono_10", 4.6) for f in dias[::20]]
     filas += [(dias[-30], "expect_infl_12m", 3.75), (dias[-30], "expect_fx_cierre", 18.9), (dias[-30], "expect_fx_cierre_sig", 19.3), (dias[-60], "spf_cpi_1a", 2.6)]
-    filas += [(pd.Timestamp(f"{y}-{m:02d}-01"), "inpc_indice", 140 * 1.003 ** ((y - 2025) * 12 + m)) for y in (2025, 2026) for m in range(1, 13)]
-    meses = pd.date_range("2024-01-01", periods=35, freq="MS")
+    # INEGI: desocupación e inflación mensuales, PIB trimestral (cifra completa) y su estimación oportuna un trimestre después
+    filas += [(f, "desempleo_mx", 2.8) for f in meses[:-1]] + [(f, "inflacion_anual_inegi", 3.8) for f in meses[:-1]] + [(f, "subyacente_anual_inegi", 3.6) for f in meses[:-1]]
+    trim = pd.date_range("2024-01-01", periods=11, freq="QS")
+    filas += [(f, "pib_mx_anual", 1.2) for f in trim[:-1]] + [(f, "pib_mx_oportuno_anual", 1.4) for f in trim]
     filas += [(f, a, 100 * g ** i) for a, g in (("cpi_indice", 1.0025), ("cpi_sub_indice", 1.0026), ("igae_indice", 1.001), ("pce_sub_indice", 1.0022)) for i, f in enumerate(meses)]
     filas += [(f, "expect_infl_12m", 3.8) for f in meses] + [(f, "desempleo_us", 4.4) for f in meses] + [(f, "nomina_us", 159000 + 120 * i) for i, f in enumerate(meses)]
     filas += [(f, "pib_us_indice", 23000 * 1.005 ** i) for i, f in enumerate(pd.date_range("2024-01-01", periods=12, freq="QS"))]
@@ -37,7 +40,7 @@ def real():
             except Exception as e: avisos.append(f"Banxico: {e}")
     else: avisos.append("Falta BANXICO_TOKEN: no hay datos de México")
     if ti: partes.append(fuentes.inegi(ti, avisos))
-    else: avisos.append("Falta INEGI_TOKEN: se omite el INPC del INEGI")
+    else: avisos.append("Falta INEGI_TOKEN: se omiten desempleo, inflación y PIB del INEGI (la inflación cae a Banxico)")
     partes.append(fuentes.tesoro(config.TESORO_NOMINAL, {"1 Mo": "ust_1m", "1 Yr": "ust_1a", "2 Yr": "ust_2", "10 Yr": "ust_10"}, "nominal", avisos))
     partes.append(fuentes.tesoro(config.TESORO_REAL, {"10 YR": "tips_10", "5 YR": "tips_5"}, "real", avisos))
     partes.append(fuentes.nyfed(avisos))

@@ -4,7 +4,7 @@ import pandas as pd
 
 # Días de arrastre permitidos: las series de subasta se publican cada 4 semanas, las diarias no deben arrastrarse
 ARRASTRE = {"bono_m_10": 60, "udibono_10": 60, "expect_infl_12m": 45, "expect_fx_cierre": 45, "expect_fx_cierre_sig": 45,
-            "spf_cpi_1a": 100, "inflacion_anual": 45, "inpc_indice": 45}
+            "spf_cpi_1a": 100, "inflacion_anual": 45}
 
 
 def ancho(largo, hasta):
@@ -141,15 +141,10 @@ def calcular(largo, hasta, avisos):
     carry = {"diferencial_1a": None if dif1 is None else round(dif1, 3), "depreciacion": dep,
              "carry_ex_ante": None if dif1 is None or dep is None else round(dif1 - dep["anualizada"], 3),
              "nota": "Sin cobertura. Por paridad cubierta, el carry cubierto es casi cero y no se calcula"}
-    # Inflación observada: Banxico y contraste con el índice del INEGI
-    inpc = largo[largo["alias"] == "inpc_indice"].sort_values("fecha").set_index("fecha")["valor"]
-    # Contraste con el INEGI solo si el índice está al día (menos de 100 días de rezago) y tiene 12 meses previos
-    fresco = not inpc.empty and (pd.Timestamp(hasta) - inpc.index[-1]).days < 100
-    if not inpc.empty and not fresco: avisos.append(f"INEGI: el INPC termina en {inpc.index[-1]:%Y-%m}; la clave del indicador quedó obsoleta")
-    previo = inpc.get(inpc.index[-1] - pd.DateOffset(years=1)) if fresco else None
-    inegi_anual = round((inpc.iloc[-1] / previo - 1) * 100, 2) if previo else None
-    indicadores = {"inflacion_anual_mx": u("inflacion_anual"), "inflacion_anual_mx_inegi": inegi_anual,
-                   "inpc_periodo": inpc.index[-1].strftime("%Y-%m") if fresco else None, "fix": u("fix"),
+    # Inflación observada: el INEGI es la fuente oficial; Banxico (SIE) queda como respaldo
+    infl = u("inflacion_anual_inegi") or u("inflacion_anual")
+    sub = u("subyacente_anual_inegi") or u("subyacente_anual")
+    indicadores = {"inflacion_anual_mx": infl, "inflacion_anual_mx_banxico": u("inflacion_anual"), "fix": u("fix"),
                    "fed_rango": [v("fed_min"), v("fed_max")], "sofr": u("sofr"),
                    "expect_infl_us": {"spf_1a": u("spf_cpi_1a"), "michigan_1a": u("mich_infl_1a"), "cleveland_1a": u("cleveland_infl_1a"), "breakeven_10": u("breakeven_10_fred")}}
     # Tasa real ex ante de política de ambos países: México con la encuesta de Banxico (mensual, desfase de 1 mes);
@@ -161,11 +156,15 @@ def calcular(largo, hasta, avisos):
     vol = volatilidad(largo)
     if vol and carry["carry_ex_ante"] is not None: vol["carry_vol"] = round(carry["carry_ex_ante"] / vol["vol_3m"], 2)
     # Macro lado a lado: México contra EUA en la misma definición, con el periodo de cada dato
+    # PIB de México: la estimación oportuna sustituye a la cifra completa solo cuando cubre un trimestre más reciente
+    pib, pib_op = u("pib_mx_anual"), u("pib_mx_oportuno_anual")
+    if pib_op and (not pib or pib_op["fecha"] > pib["fecha"]): pib = dict(pib_op, oportuno=True)
     macro = [
-        {"nombre": "Inflación general anual", "mx": u("inflacion_anual"), "us": anual(largo, "cpi_indice")},
-        {"nombre": "Inflación subyacente anual", "mx": u("subyacente_anual"), "us": anual(largo, "cpi_sub_indice")},
+        {"nombre": "Inflación general anual", "mx": infl, "us": anual(largo, "cpi_indice")},
+        {"nombre": "Inflación subyacente anual", "mx": sub, "us": anual(largo, "cpi_sub_indice")},
         {"nombre": "Desempleo", "mx": u("desempleo_mx") or u("desempleo_mx_ocde"), "us": u("desempleo_us")},
-        {"nombre": "Actividad anual (IGAE mensual / PIB EUA trimestral)", "mx": anual(largo, "igae_indice"), "us": anual(largo, "pib_us_indice")},
+        {"nombre": "PIB anual (trimestral, desestacionalizado)", "mx": pib, "us": anual(largo, "pib_us_indice")},
+        {"nombre": "Actividad anual (IGAE mensual)", "mx": anual(largo, "igae_indice"), "us": None},
     ]
     extra_us = {"pce_subyacente_anual": anual(largo, "pce_sub_indice"), "nomina_cambio_miles": None}
     nom = largo[largo["alias"] == "nomina_us"].sort_values("fecha")

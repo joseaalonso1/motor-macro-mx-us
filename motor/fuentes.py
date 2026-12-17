@@ -37,19 +37,29 @@ def banxico(token, desde, hasta, series, avisos, revision):
 
 
 def inegi(token, avisos):
-    # Serie completa de cada indicador del BIE; el periodo viene como AAAA/MM
+    # Serie completa de cada indicador del BIE; el periodo viene como AAAA/MM (mensual) o AAAA/T (trimestral)
     filas = []
-    for clave, alias in config.INEGI.items():
+    for clave, (alias, (lo, hi)) in config.INEGI.items():
         try:
             js = None
-            # Prueba el formato actual y, si falla, el anterior
+            # Prueba el formato actual y, si falla, los anteriores
             for url in config.INEGI_URLS:
                 try: js = _get(url.format(id=clave, token=token)).json(); break
                 except Exception as e1: err = e1
             if js is None: raise err
-            for o in js["Series"][0]["OBSERVATIONS"]:
+            serie = js["Series"][0]
+            # FREQ 4 es trimestral: el número del periodo es el trimestre, se fecha en su primer mes
+            trimestral = str(serie.get("FREQ")) == "4"
+            n = 0
+            for o in serie["OBSERVATIONS"]:
                 v = pd.to_numeric(o["OBS_VALUE"], errors="coerce")
-                if pd.notna(v): filas.append((pd.to_datetime(o["TIME_PERIOD"].replace("/", "-") + "-01"), alias, float(v)))
+                if pd.isna(v): continue
+                # Validación de rango: un valor fuera de lo plausible indica que la clave cambió de significado
+                if not lo <= v <= hi: raise ValueError(f"valor {v} fuera de rango para {alias}")
+                y, m = o["TIME_PERIOD"].split("/")
+                mes = (int(m) - 1) * 3 + 1 if trimestral else int(m)
+                filas.append((pd.Timestamp(int(y), mes, 1), alias, float(v))); n += 1
+            if n == 0: raise ValueError("serie vacía")
         except Exception as e:
             # El token del INEGI va en la URL: se borra del mensaje antes de publicarlo
             avisos.append(f"INEGI {clave}: " + str(e).replace(token, "***"))

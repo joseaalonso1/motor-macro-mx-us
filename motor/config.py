@@ -25,11 +25,17 @@ BANXICO_FX_EXPECT = {
 }
 
 # INEGI, API de indicadores (BIE): clave -> alias
+# Claves tomadas del constructor de consultas del BIE (inegi.org.mx/servicios/api-indicadores), con su rango plausible
 INEGI = {
-    "628194": "inpc_indice",
+    "444884": ("desempleo_mx", (0, 15)),               # Tasa de desocupación nacional, ENOE mensual, desestacionalizada
+    "910406": ("inflacion_anual_inegi", (-5, 30)),     # INPC general, inflación anual (base 2Q jul 2018, canasta 2024)
+    "910407": ("subyacente_anual_inegi", (-5, 30)),    # INPC subyacente, inflación anual
+    "736183": ("pib_mx_anual", (-30, 30)),             # PIB trimestral, desestacionalizado, variación anual (cifra completa)
+    "798955": ("pib_mx_oportuno_anual", (-30, 30)),    # Estimación oportuna del PIB, desestacionalizada, variación anual
 }
-# Formatos del INEGI: el actual (fuente BIE-BISE, área 00) y el anterior (BIE, área 0700) como respaldo
+# Formatos del INEGI: el del constructor actual (área 0) y dos anteriores como respaldo
 INEGI_URLS = [
+    "https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR/{id}/es/0/false/BIE-BISE/2.0/{token}?type=json",
     "https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR/{id}/es/00/false/BIE-BISE/2.0/{token}?type=json",
     "https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR/{id}/es/0700/false/BIE/2.0/{token}?type=json",
 ]

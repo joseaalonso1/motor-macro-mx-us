@@ -1,107 +1,297 @@
 [
  {
-  "clave": "SR14773",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del año en curso (año t) Mínimo",
-  "fin": "01/12/2026"
+  "clave": "SL12",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Colima Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
  },
  {
-  "clave": "SR14772",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del año en curso (año t) Tercer cuartil",
-  "fin": "01/12/2026"
+  "clave": "SL4",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Monterrey Porcentaje con respecto a la PEA",
+  "fin": "01/07/2005"
  },
  {
-  "clave": "SR14776",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del siguiente año (año t+1) Media",
-  "fin": "01/12/2026"
+  "clave": "SL14",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Culiacán Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
  },
  {
-  "clave": "SR14770",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del año en curso (año t) Mediana",
-  "fin": "01/12/2026"
+  "clave": "SL15",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Chihuahua Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
  },
  {
-  "clave": "SR14769",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del año en curso (año t) Media",
-  "fin": "01/12/2026"
+  "clave": "SL1",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Total Porcentaje con respecto a la PEA",
+  "fin": "01/08/2005"
  },
  {
-  "clave": "SR14774",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del año en curso (año t) Máximo",
-  "fin": "01/12/2026"
+  "clave": "SL18",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas León Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
  },
  {
-  "clave": "SR14771",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del año en curso (año t) Primer cuartil",
-  "fin": "01/12/2026"
+  "clave": "SL8",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Aguascalientes Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
  },
  {
-  "clave": "SR14775",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del año en curso (año t) Desviación estándar",
-  "fin": "01/12/2026"
+  "clave": "SL11",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Coatzacoalcos Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
  },
  {
-  "clave": "SR14778",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del siguiente año (año t+1) Primer cuartil",
-  "fin": "01/12/2026"
+  "clave": "SL7",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Acapulco Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
  },
  {
-  "clave": "SR14779",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del siguiente año (año t+1) Tercer cuartil",
-  "fin": "01/12/2026"
+  "clave": "SL19",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Manzanillo Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
  },
  {
-  "clave": "SR14777",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del siguiente año (año t+1) Mediana",
-  "fin": "01/12/2026"
+  "clave": "SL9",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Campeche Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
  },
  {
-  "clave": "SR14789",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre dentro de dos años (año t+2) Desviación estándar",
-  "fin": "01/12/2026"
+  "clave": "SL5",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Hombres Porcentaje con respecto a la PEA",
+  "fin": "01/07/2005"
  },
  {
-  "clave": "SR14780",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del siguiente año (año t+1) Mínimo",
-  "fin": "01/12/2026"
+  "clave": "SL10",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Ciudad Juárez Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
  },
  {
-  "clave": "SR14784",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre dentro de dos años (año t+2) Mediana",
-  "fin": "01/12/2026"
+  "clave": "SL6",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Mujeres Porcentaje con respecto a la PEA",
+  "fin": "01/07/2005"
  },
  {
-  "clave": "SR14782",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del siguiente año (año t+1) Desviación estándar",
-  "fin": "01/12/2026"
+  "clave": "SL16",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Durango Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
  },
  {
-  "clave": "SR14787",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre dentro de dos años (año t+2) Mínimo",
-  "fin": "01/12/2026"
+  "clave": "SL2",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Ciudad de México Porcentaje con respecto a la PEA",
+  "fin": "01/07/2005"
  },
  {
-  "clave": "SR14788",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre dentro de dos años (año t+2) Máximo",
-  "fin": "01/12/2026"
+  "clave": "SL20",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Matamoros Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
  },
  {
-  "clave": "SR14786",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre dentro de dos años (año t+2) Tercer cuartil",
-  "fin": "01/12/2026"
+  "clave": "SL13",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Cuernavaca Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
  },
  {
-  "clave": "SR14785",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre dentro de dos años (año t+2) Primer cuartil",
-  "fin": "01/12/2026"
+  "clave": "SL17",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Hermosillo Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
  },
  {
-  "clave": "SR14781",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del siguiente año (año t+1) Máximo",
-  "fin": "01/12/2026"
+  "clave": "SL3",
+  "titulo": "Tasas de desocupación abierta en áreas Guadalajara Porcentaje con respecto a la PEA",
+  "fin": "01/07/2005"
  },
  {
-  "clave": "SR14783",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre dentro de dos años (año t+2) Media",
-  "fin": "01/12/2026"
+  "clave": "SL29",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Tampico Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL21",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Mérida Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL25",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Orizaba Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL27",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Saltillo Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL33",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Torreón Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL22",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Morelia Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL24",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Oaxaca Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL34",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Tuxtla Gtez. Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL37",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Zacatecas Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL23",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Nuevo Laredo Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL28",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas San Luis Potosí Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL35",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Veracruz Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL36",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Villahermosa Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL26",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Puebla Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL30",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Tepic Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL31",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Tijuana Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL32",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Toluca Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL189",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Celaya Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL187",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas La Paz Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL193",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Tlaxcala Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL186",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Ciudad del Carme Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL184",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Mexicali Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL192",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Irapuato Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL190",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Monclova Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL185",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Cancún Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL188",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Pachuca Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL191",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Querétaro Porcentaje con respecto a la PEA",
+  "fin": "01/06/2005"
+ },
+ {
+  "clave": "SL216",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Ciudad de México Porcentaje con respecto a la PEA Desestacionalizada",
+  "fin": "01/07/2005"
+ },
+ {
+  "clave": "SL215",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Total Porcentaje con respecto a la PEA Tendencia",
+  "fin": "01/08/2005"
+ },
+ {
+  "clave": "SL214",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Total Porcentaje con respecto a la PEA Desestacionalizada",
+  "fin": "01/08/2005"
+ },
+ {
+  "clave": "SL220",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Monterrey Porcentaje con respecto a la PEA Desestacionalizada",
+  "fin": "01/07/2005"
+ },
+ {
+  "clave": "SL218",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Guadalajara Porcentaje con respecto a la PEA Desestacionalizada",
+  "fin": "01/07/2005"
+ },
+ {
+  "clave": "SL219",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Guadalajara Porcentaje con respecto a la PEA Tendencia",
+  "fin": "01/07/2005"
+ },
+ {
+  "clave": "SL217",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Ciudad de México Porcentaje con respecto a la PEA Tendencia",
+  "fin": "01/07/2005"
+ },
+ {
+  "clave": "SL223",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Hombres Porcentaje con respecto a la PEA Tendencia",
+  "fin": "01/07/2005"
+ },
+ {
+  "clave": "SL224",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Mujeres Porcentaje con respecto a la PEA Desestacionalizada",
+  "fin": "01/07/2005"
+ },
+ {
+  "clave": "SL222",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Hombres Porcentaje con respecto a la PEA Desestacionalizada",
+  "fin": "01/07/2005"
+ },
+ {
+  "clave": "SL221",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Monterrey Porcentaje con respecto a la PEA Tendencia",
+  "fin": "01/07/2005"
+ },
+ {
+  "clave": "SL225",
+  "titulo": "Tasas de desocupación abierta en áreas urbanas Mujeres Porcentaje con respecto a la PEA Tendencia",
+  "fin": "01/07/2005"
  }
 ]

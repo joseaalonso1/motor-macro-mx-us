@@ -8,7 +8,7 @@ Motor diario de datos de tasas de México y Estados Unidos. Corre en GitHub Acti
 
 **Tasas reales ex ante.** De mercado, con el Udibono a 10 años contra el TIPS a 10 años, más las primas de inflación implícitas (breakeven) de cada país. De encuesta, con la ecuación de Fisher exacta sobre la tasa a un año y la inflación esperada a 12 meses: la Encuesta de Banxico para México y la Survey of Professional Forecasters de la Fed de Filadelfia para Estados Unidos.
 
-**Carry ex ante no cubierto a un año.** El diferencial a un año menos la depreciación anualizada del peso que implica la expectativa de tipo de cambio de la Encuesta de Banxico. El carry cubierto no se calcula: por paridad cubierta de tasas es casi cero por construcción.
+**Carry ex ante no cubierto a un año.** El diferencial a un año menos la depreciación del peso esperada a 12 meses, interpolada entre los cierres de este año y del siguiente de la Encuesta de Banxico. El carry cubierto no se calcula: por paridad cubierta de tasas es casi cero por construcción.
 
 ## Fuentes
 

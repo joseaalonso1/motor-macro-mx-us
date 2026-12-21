@@ -49,15 +49,16 @@ def par(nombre, mx_alias, us_alias, t, largo, dias, nota="", base360=False):
 
 
 def depreciacion_esperada(fx_spot, fecha_spot, expect, expect_sig, avisos):
-    # Depreciación anualizada implícita en la encuesta: (E/S)^(365/d) - 1, eligiendo el cierre con al menos 90 días de horizonte
-    if fx_spot is None: return None
+    # Depreciación esperada a 12 meses constantes. La encuesta da el cierre de este año y del siguiente (eventos fijos);
+    # se interpola en logaritmos el punto que cae a 365 días. Así no se anualiza un horizonte corto, que infla el resultado.
+    if fx_spot is None or expect_sig is None: return None
     fs = pd.Timestamp(fecha_spot)
-    cierre = pd.Timestamp(year=fs.year, month=12, day=31)
-    if expect is not None and (cierre - fs).days >= 90: e, d = expect["valor"], (cierre - fs).days
-    elif expect_sig is not None: e, d = expect_sig["valor"], (pd.Timestamp(year=fs.year + 1, month=12, day=31) - fs).days
-    else: return None
+    d1 = (pd.Timestamp(year=fs.year, month=12, day=31) - fs).days
+    w = (365 - d1) / 365
+    e1 = expect["valor"] if expect is not None else fx_spot["valor"]
+    e = e1 ** (1 - w) * expect_sig["valor"] ** w
     if not 5 < e < 50: avisos.append(f"Expectativa de tipo de cambio fuera de rango ({e}); se omite el carry"); return None
-    return {"esperado": e, "horizonte_dias": d, "anualizada": round(((e / fx_spot["valor"]) ** (365 / d) - 1) * 100, 3)}
+    return {"esperado": round(e, 4), "horizonte_dias": 365, "anualizada": round((e / fx_spot["valor"] - 1) * 100, 3)}
 
 
 def mensual(largo, alias, como="mean"):
@@ -125,14 +126,14 @@ def percentiles(largo, t, actuales):
     series["breakeven_mx_10"] = col("bono_m_10") - col("udibono_10")
     series["breakeven_us_10"] = col("ust_10") - col("tips_10")
     if "fed_medio" in t.columns: series["politica_pb"] = (col("tasa_objetivo") - col("fed_medio")) * 100
-    # Carry ex ante a 1 año: diferencial Cetes 364 (base 365) menos depreciación anualizada de la encuesta, con la misma regla de horizonte
+    # Carry ex ante a 1 año: diferencial Cetes 364 (base 365) menos depreciación esperada a 12 meses
     f = t.index.to_series()
     cierre = pd.to_datetime(f.dt.year.astype(str) + "-12-31")
     d1 = (cierre - f).dt.days
-    usa_sig = d1 < 90
-    e = col("expect_fx_cierre").where(~usa_sig, col("expect_fx_cierre_sig"))
-    d = d1.where(~usa_sig, d1 + 365)
-    dep = ((e / col("fix")) ** (365 / d) - 1) * 100
+    # Expectativa a 12 meses constantes, misma interpolación que el dato actual
+    w = (365 - d1).clip(0, 365) / 365
+    e = np.exp((1 - w) * np.log(col("expect_fx_cierre")) + w * np.log(col("expect_fx_cierre_sig")))
+    dep = (e / col("fix") - 1) * 100
     carry = col("cetes_364") * 365 / 360 - col("ust_1a") - dep
     series["carry_1a"] = carry
     vol = series["vol_3m"].reindex(t.index)

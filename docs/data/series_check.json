@@ -1,30 +1,9 @@
 [
  {
   "fuente": "Banxico",
-  "clave": "SF61745",
-  "alias": "tasa_objetivo",
-  "titulo": "Tasa objetivo",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SF43718",
-  "alias": "fix",
-  "titulo": "Tipo de cambio                                          Pesos por dólar E.U.A. Tipo de cambio para solventar obligaciones denominadas en moneda extranjera Fecha de determinación (FIX)",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SF43936",
-  "alias": "cetes_28",
-  "titulo": "Valores gubernamentales                        Resultados de la subasta semanal Tasa de rendimiento                            Cetes a 28 días",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SF43924",
-  "alias": "udibono_10",
-  "titulo": "Valores gubernamentales                        Resultados de la subasta semanal Tasa de rendimiento                            Udibonos a 10 años (real)",
+  "clave": "SR14195",
+  "alias": "expect_infl_12m",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de Inflación para los Próximos 12 Meses (mes t) Cifras en por ciento Inflación general Para los próximos 12 meses (mes t) Mediana",
   "valida": true
  },
  {
@@ -36,23 +15,23 @@
  },
  {
   "fuente": "Banxico",
+  "clave": "SF43718",
+  "alias": "fix",
+  "titulo": "Tipo de cambio                                          Pesos por dólar E.U.A. Tipo de cambio para solventar obligaciones denominadas en moneda extranjera Fecha de determinación (FIX)",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SF61745",
+  "alias": "tasa_objetivo",
+  "titulo": "Tasa objetivo",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
   "clave": "SP30578",
   "alias": "inflacion_anual",
   "titulo": "Índice Nacional de Precios al consumidor variación anual",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SR17692",
-  "alias": "igae_indice",
-  "titulo": "Indicador global de la actividad económica (IGAE) Base 2018 Serie original Total",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SR14195",
-  "alias": "expect_infl_12m",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de Inflación para los Próximos 12 Meses (mes t) Cifras en por ciento Inflación general Para los próximos 12 meses (mes t) Mediana",
   "valida": true
  },
  {
@@ -64,9 +43,9 @@
  },
  {
   "fuente": "Banxico",
-  "clave": "SF44071",
-  "alias": "bono_m_10",
-  "titulo": "Valores Gubernamentales    Resultados de la subasta semanal Tasa de rendimiento  Bono tasa fija 10 años",
+  "clave": "SF43924",
+  "alias": "udibono_10",
+  "titulo": "Valores gubernamentales                        Resultados de la subasta semanal Tasa de rendimiento                            Udibonos a 10 años (real)",
   "valida": true
  },
  {
@@ -78,9 +57,23 @@
  },
  {
   "fuente": "Banxico",
-  "clave": "SR14770",
-  "alias": "expect_fx_cierre",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del año en curso (año t) Mediana",
+  "clave": "SF44071",
+  "alias": "bono_m_10",
+  "titulo": "Valores Gubernamentales    Resultados de la subasta semanal Tasa de rendimiento  Bono tasa fija 10 años",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SF43936",
+  "alias": "cetes_28",
+  "titulo": "Valores gubernamentales                        Resultados de la subasta semanal Tasa de rendimiento                            Cetes a 28 días",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SR17692",
+  "alias": "igae_indice",
+  "titulo": "Indicador global de la actividad económica (IGAE) Base 2018 Serie original Total",
   "valida": true
  },
  {
@@ -88,6 +81,13 @@
   "clave": "SR14777",
   "alias": "expect_fx_cierre_sig",
   "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del siguiente año (año t+1) Mediana",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SR14770",
+  "alias": "expect_fx_cierre",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas del Tipo de Cambio al Cierre del Año Pesos por dólar estadounidense Cierre del año en curso (año t) Mediana",
   "valida": true
  }
 ]

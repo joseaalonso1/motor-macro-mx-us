@@ -143,7 +143,11 @@ def percentiles(largo, t, actuales):
         if v is None or h is None: continue
         h = h[h.index >= ini].replace([np.inf, -np.inf], np.nan).dropna()
         if len(h) < 250: continue
-        out[k] = {"valor": round(v, 3), "percentil": int(round((h <= v).mean() * 100)), "desde": h.index[0].strftime("%Y-%m"),
+        # Historia de 12 meses, un dato por semana (último disponible), para graficar en el widget
+        sem = h[h.index >= h.index[-1] - pd.DateOffset(months=12)]
+        sem = sem.groupby(sem.index.to_period("W")).agg(["last"])["last"]
+        hist = [{"f": w.end_time.strftime("%Y-%m-%d"), "v": round(float(x), 3)} for w, x in sem.items()]
+        out[k] = {"historia": hist if k in ("vol_3m", "carry_1a", "carry_vol") else [], "valor": round(v, 3), "percentil": int(round((h <= v).mean() * 100)), "desde": h.index[0].strftime("%Y-%m"),
                   "n": int(len(h)), "mediana": round(float(h.median()), 3), "p10": round(float(h.quantile(.1)), 3), "p90": round(float(h.quantile(.9)), 3)}
     return out
 

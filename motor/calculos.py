@@ -83,8 +83,14 @@ def con_previo(largo, alias, variacion=False):
     if variacion:
         s = ((s / s.shift(freq=pd.DateOffset(years=1)).reindex(s.index) - 1) * 100).dropna()
     if len(s) < 2: return None
+    # Historia de 3 años con media móvil de los últimos datos: 6 meses si la serie es mensual, 4 trimestres si es trimestral
+    tri = (s.index[-1] - s.index[-2]).days > 80
+    n = 4 if tri else 6
+    mm = s.rolling(n).mean()
+    corte = s.index[-1] - pd.DateOffset(years=3)
+    hist = [{"f": f.strftime("%Y-%m"), "v": round(float(v), 2), "mm": None if pd.isna(mm[f]) else round(float(mm[f]), 2)} for f, v in s[s.index >= corte].items()]
     return {"valor": round(float(s.iloc[-1]), 2), "fecha": s.index[-1].strftime("%Y-%m-%d"),
-            "previo": round(float(s.iloc[-2]), 2), "fecha_previo": s.index[-2].strftime("%Y-%m-%d")}
+            "previo": round(float(s.iloc[-2]), 2), "fecha_previo": s.index[-2].strftime("%Y-%m-%d"), "ventana_mm": n, "historia": hist}
 
 
 def ex_ante_politica(largo, tasa, expectativa, desfase):

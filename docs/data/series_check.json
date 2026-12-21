@@ -1,9 +1,16 @@
 [
  {
   "fuente": "Banxico",
-  "clave": "SF44071",
-  "alias": "bono_m_10",
-  "titulo": "Valores Gubernamentales    Resultados de la subasta semanal Tasa de rendimiento  Bono tasa fija 10 años",
+  "clave": "SF43924",
+  "alias": "udibono_10",
+  "titulo": "Valores gubernamentales                        Resultados de la subasta semanal Tasa de rendimiento                            Udibonos a 10 años (real)",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SF61745",
+  "alias": "tasa_objetivo",
+  "titulo": "Tasa objetivo",
   "valida": true
  },
  {
@@ -15,23 +22,30 @@
  },
  {
   "fuente": "Banxico",
-  "clave": "SP74662",
-  "alias": "subyacente_anual",
-  "titulo": "Inflación Subyacente (nueva definición) Anual",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SF43924",
-  "alias": "udibono_10",
-  "titulo": "Valores gubernamentales                        Resultados de la subasta semanal Tasa de rendimiento                            Udibonos a 10 años (real)",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
   "clave": "SF331451",
   "alias": "tiie_fondeo",
   "titulo": "TIIE de Fondeo a Un Día Hábil Bancario, Mediana ponderada por volumen",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SF43718",
+  "alias": "fix",
+  "titulo": "Tipo de cambio                                          Pesos por dólar E.U.A. Tipo de cambio para solventar obligaciones denominadas en moneda extranjera Fecha de determinación (FIX)",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SP30578",
+  "alias": "inflacion_anual",
+  "titulo": "Índice Nacional de Precios al consumidor variación anual",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SP74662",
+  "alias": "subyacente_anual",
+  "titulo": "Inflación Subyacente (nueva definición) Anual",
   "valida": true
  },
  {
@@ -50,30 +64,16 @@
  },
  {
   "fuente": "Banxico",
-  "clave": "SF43718",
-  "alias": "fix",
-  "titulo": "Tipo de cambio                                          Pesos por dólar E.U.A. Tipo de cambio para solventar obligaciones denominadas en moneda extranjera Fecha de determinación (FIX)",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SF61745",
-  "alias": "tasa_objetivo",
-  "titulo": "Tasa objetivo",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SP30578",
-  "alias": "inflacion_anual",
-  "titulo": "Índice Nacional de Precios al consumidor variación anual",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
   "clave": "SF43945",
   "alias": "cetes_364",
   "titulo": "Valores gubernamentales                        Resultados de la subasta semanal Tasa de rendimiento                            Cetes a 364 días",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SF44071",
+  "alias": "bono_m_10",
+  "titulo": "Valores Gubernamentales    Resultados de la subasta semanal Tasa de rendimiento  Bono tasa fija 10 años",
   "valida": true
  },
  {

@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - run: python -m motor.descubrir SR 13500 17800 "fondeo"
+      - run: python -m motor.descubrir SP 74600 74700 "subyacente"
         env:
           BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
       - run: |

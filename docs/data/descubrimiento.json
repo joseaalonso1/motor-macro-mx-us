@@ -1,452 +1,112 @@
 [
  {
-  "clave": "SR14659",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre del trimestre actual (trimestre t) Mediana",
-  "fin": "01/12/2026"
+  "clave": "SP74629",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Servicios Otros Servicios",
+  "fin": "01/11/2026"
  },
  {
-  "clave": "SR14658",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre del trimestre actual (trimestre t) Media",
-  "fin": "01/12/2026"
+  "clave": "SP74638",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente Energéticos y Tarifas Autorizadas por el Gobierno",
+  "fin": "16/11/2026"
  },
  {
-  "clave": "SR14662",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre del trimestre actual (trimestre t) Mínimo",
-  "fin": "01/12/2026"
+  "clave": "SP74634",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Mercancías Mercancías no Alimenticias",
+  "fin": "16/11/2026"
  },
  {
-  "clave": "SR14676",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de dos trimestres (trimestre t+2) Mínimo",
-  "fin": "01/12/2026"
+  "clave": "SP74625",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente",
+  "fin": "01/11/2026"
  },
  {
-  "clave": "SR14660",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre del trimestre actual (trimestre t) Primer cuartil",
-  "fin": "01/12/2026"
+  "clave": "SP74630",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente",
+  "fin": "01/11/2026"
  },
  {
-  "clave": "SR14674",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de dos trimestres (trimestre t+2) Primer cuartil",
-  "fin": "01/12/2026"
+  "clave": "SP74628",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Servicios",
+  "fin": "01/11/2026"
  },
  {
-  "clave": "SR14679",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de tres trimestres (trimestre t+3) Media",
-  "fin": "01/12/2026"
+  "clave": "SP74639",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente Energéticos y Tarifas Autorizadas por el Gobierno Tarifas Autorizadas por el Gobierno",
+  "fin": "16/11/2026"
  },
  {
-  "clave": "SR14667",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre del siguiente trimestre (trimestre t+1) Primer cuartil",
-  "fin": "01/12/2026"
+  "clave": "SP74626",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Mercancías",
+  "fin": "01/11/2026"
  },
  {
-  "clave": "SR14672",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de dos trimestres (trimestre t+2) Media",
-  "fin": "01/12/2026"
+  "clave": "SP74631",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente Energéticos y Tarifas Autorizadas por el Gobierno",
+  "fin": "01/11/2026"
  },
  {
-  "clave": "SR14661",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre del trimestre actual (trimestre t) Tercer cuartil",
-  "fin": "01/12/2026"
+  "clave": "SP74633",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Mercancías",
+  "fin": "16/11/2026"
  },
  {
-  "clave": "SR14673",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de dos trimestres (trimestre t+2) Mediana",
-  "fin": "01/12/2026"
+  "clave": "SP74632",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente",
+  "fin": "16/11/2026"
  },
  {
-  "clave": "SR14663",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre del trimestre actual (trimestre t) Máximo",
-  "fin": "01/12/2026"
+  "clave": "SP74635",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Servicios",
+  "fin": "16/11/2026"
  },
  {
-  "clave": "SR14665",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre del siguiente trimestre (trimestre t+1) Media",
-  "fin": "01/12/2026"
+  "clave": "SP74636",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Servicios Otros Servicios",
+  "fin": "16/11/2026"
  },
  {
-  "clave": "SR14668",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre del siguiente trimestre (trimestre t+1) Tercer cuartil",
-  "fin": "01/12/2026"
+  "clave": "SP74627",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Mercancías Mercancías no Alimenticias",
+  "fin": "01/11/2026"
  },
  {
-  "clave": "SR14677",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de dos trimestres (trimestre t+2) Máximo",
-  "fin": "01/12/2026"
+  "clave": "SP74637",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente",
+  "fin": "16/11/2026"
  },
  {
-  "clave": "SR14664",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre del trimestre actual (trimestre t) Desviación estándar",
-  "fin": "01/12/2026"
+  "clave": "SP74640",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente Energéticos y Tarifas Autorizadas por el Gobierno Tarifas Autorizadas por el Gobierno",
+  "fin": "01/11/2026"
  },
  {
-  "clave": "SR14666",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre del siguiente trimestre (trimestre t+1) Mediana",
-  "fin": "01/12/2026"
+  "clave": "SP74661",
+  "titulo": "Inflación Subyacente (nueva definición) Acumulada en el año",
+  "fin": "01/11/2026"
  },
  {
-  "clave": "SR14678",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de dos trimestres (trimestre t+2) Desviación estándar",
-  "fin": "01/12/2026"
+  "clave": "SP74665",
+  "titulo": "Inflación No subyacente (nueva definición) Anual",
+  "fin": "01/11/2026"
  },
  {
-  "clave": "SR14675",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de dos trimestres (trimestre t+2) Tercer cuartil",
-  "fin": "01/12/2026"
+  "clave": "SP74663",
+  "titulo": "Inflación No subyacente (nueva definición) Mensual",
+  "fin": "01/11/2026"
  },
  {
-  "clave": "SR14669",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre del siguiente trimestre (trimestre t+1) Mínimo",
-  "fin": "01/12/2026"
+  "clave": "SP74664",
+  "titulo": "Inflación No subyacente (nueva definición) Acumulada en el año",
+  "fin": "01/11/2026"
  },
  {
-  "clave": "SR14670",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre del siguiente trimestre (trimestre t+1) Máximo",
-  "fin": "01/12/2026"
+  "clave": "SP74660",
+  "titulo": "Inflación Subyacente (nueva definición) Mensual",
+  "fin": "01/11/2026"
  },
  {
-  "clave": "SR14671",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre del siguiente trimestre (trimestre t+1) Desviación estándar",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14682",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de tres trimestres (trimestre t+3) Tercer cuartil",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14685",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de tres trimestres (trimestre t+3) Desviación estándar",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14698",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de cinco trimestres (trimestre t+5) Máximo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14692",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de cuatro trimestres (trimestre t+4) Desviación estándar",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14681",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de tres trimestres (trimestre t+3) Primer cuartil",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14695",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de cinco trimestres (trimestre t+5) Primer cuartil",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14696",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de cinco trimestres (trimestre t+5) Tercer cuartil",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14680",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de tres trimestres (trimestre t+3) Mediana",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14697",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de cinco trimestres (trimestre t+5) Mínimo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14684",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de tres trimestres (trimestre t+3) Máximo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14686",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de cuatro trimestres (trimestre t+4) Media",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14688",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de cuatro trimestres (trimestre t+4) Primer cuartil",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14689",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de cuatro trimestres (trimestre t+4) Tercer cuartil",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14687",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de cuatro trimestres (trimestre t+4) Mediana",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14691",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de cuatro trimestres (trimestre t+4) Máximo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14683",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de tres trimestres (trimestre t+3) Mínimo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14693",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de cinco trimestres (trimestre t+5) Media",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14690",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de cuatro trimestres (trimestre t+4) Mínimo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14694",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de cinco trimestres (trimestre t+5) Mediana",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14699",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de cinco trimestres (trimestre t+5) Desviación estándar",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14717",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de ocho trimestres (trimestre t+8) Tercer cuartil",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14709",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de siete trimestres (trimestre t+7) Primer cuartil",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14718",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de ocho trimestres (trimestre t+8) Mínimo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14710",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de siete trimestres (trimestre t+7) Tercer cuartil",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14713",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de siete trimestres (trimestre t+7) Desviación estándar",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14700",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de seis trimestres (trimestre t+6) Media",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14702",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de seis trimestres (trimestre t+6) Primer cuartil",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14701",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de seis trimestres (trimestre t+6) Mediana",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14705",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de seis trimestres (trimestre t+6) Máximo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14716",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de ocho trimestres (trimestre t+8) Primer cuartil",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14708",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de siete trimestres (trimestre t+7) Mediana",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14704",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de seis trimestres (trimestre t+6) Mínimo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14714",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de ocho trimestres (trimestre t+8) Media",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14715",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de ocho trimestres (trimestre t+8) Mediana",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14719",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de ocho trimestres (trimestre t+8) Máximo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14707",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de siete trimestres (trimestre t+7) Media",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14706",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de seis trimestres (trimestre t+6) Desviación estándar",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14703",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de seis trimestres (trimestre t+6) Tercer cuartil",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14712",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de siete trimestres (trimestre t+7) Máximo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14711",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de siete trimestres (trimestre t+7) Mínimo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14729",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de dos trimestres (trimestre t+2) Por debajo de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14728",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de dos trimestres (trimestre t+2) Igual a la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14737",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de cinco trimestres (trimestre t+5) Igual a la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14723",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Trimestre actual (trimestre t) Por debajo de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14726",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Siguiente trimestre (trimestre t+1) Por debajo de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14738",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de cinco trimestres (trimestre t+5) Por debajo de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14732",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de tres trimestres (trimestre t+3) Por debajo de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14720",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de la Tasa de Fondeo Interbancario al Cierre del Trimestre Indicado Cifras en por ciento Tasa de fondeo interbancario Cierre dentro de ocho trimestres (trimestre t+8) Desviación estándar",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14736",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de cinco trimestres (trimestre t+5) Por encima de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14727",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de dos trimestres (trimestre t+2) Por encima de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14735",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de cuatro trimestres (trimestre t+4) Por debajo de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14730",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de tres trimestres (trimestre t+3) Por encima de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14739",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de seis trimestres (trimestre t+6) Por encima de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14733",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de cuatro trimestres (trimestre t+4) Por encima de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14722",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Trimestre actual (trimestre t) Igual a la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14725",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Siguiente trimestre (trimestre t+1) Igual a la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14721",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Trimestre actual (trimestre t) Por encima de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14731",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de tres trimestres (trimestre t+3) Igual a la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14724",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Siguiente trimestre (trimestre t+1) Por encima de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14734",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de cuatro trimestres (trimestre t+4) Igual a la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14741",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de seis trimestres (trimestre t+6) Por debajo de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14742",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de siete trimestres (trimestre t+7) Por encima de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14746",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de ocho trimestres (trimestre t+8) Igual a la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14744",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de siete trimestres (trimestre t+7) Por debajo de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14743",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de siete trimestres (trimestre t+7) Igual a la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14747",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de ocho trimestres (trimestre t+8) Por debajo de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14745",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de ocho trimestres (trimestre t+8) Por encima de la tasa objetivo",
-  "fin": "01/12/2026"
- },
- {
-  "clave": "SR14740",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de seis trimestres (trimestre t+6) Igual a la tasa objetivo",
-  "fin": "01/12/2026"
+  "clave": "SP74662",
+  "titulo": "Inflación Subyacente (nueva definición) Anual",
+  "fin": "01/11/2026"
  }
 ]

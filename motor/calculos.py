@@ -1,6 +1,7 @@
 # Cálculos: diferenciales nominales, tasas reales ex ante, primas de inflación y carry ex ante no cubierto.
 # Todas las tasas en por ciento anual; los diferenciales en puntos base.
 import pandas as pd
+from . import config
 
 # Días de arrastre permitidos: las series de subasta se publican cada 4 semanas, las diarias no deben arrastrarse
 ARRASTRE = {"bono_m_10": 60, "udibono_10": 60, "expect_infl_12m": 45, "expect_fx_cierre": 45, "expect_fx_cierre_sig": 45,

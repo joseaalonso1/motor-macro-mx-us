@@ -10,6 +10,8 @@ Motor diario de datos de tasas de México y Estados Unidos. Corre en GitHub Acti
 
 **Carry ex ante no cubierto a un año.** El diferencial a un año menos la depreciación del peso esperada a 12 meses, interpolada entre los cierres de este año y del siguiente de la Encuesta de Banxico. El carry cubierto no se calcula: por paridad cubierta de tasas es casi cero por construcción.
 
+**Próxima decisión de tasa.** Para la Fed, el precio medio de los contratos de Kalshi de esa reunión, normalizado a 100. Para Banxico, el porcentaje de analistas de su encuesta que ve la tasa por encima, igual o por debajo de la vigente al cierre del trimestre de la decisión. No son comparables: lo segundo mide opiniones, puede abarcar dos decisiones y se marca `vigente: false` si la tasa cambió después de la encuesta.
+
 ## Fuentes
 
 | Fuente | Datos | Llave |

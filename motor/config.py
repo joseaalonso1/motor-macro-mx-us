@@ -24,6 +24,15 @@ BANXICO_FX_EXPECT = {
     "SR14777": ("expect_fx_cierre_sig", "cambio al cierre"),
 }
 
+# Encuesta de Banxico: porcentaje de analistas que ve la tasa de fondeo por encima, igual o por debajo de la objetivo vigente
+# al cierre del trimestre actual (t), del siguiente (t+1) y del que sigue (t+2). Mide opiniones por trimestre, no por decisión.
+BANXICO_TASA_EXPECT = {f"SR{14721 + 3 * h + i}": (f"tasa_{a}_t{h}", f"(trimestre t{'+' + str(h) if h else ''}) {txt}")
+                       for h in range(3) for i, (a, txt) in enumerate([("sube", "por encima"), ("igual", "igual a"), ("baja", "por debajo")])}
+# Días de anuncio de Banxico, de su calendario oficial 2027 (se actualiza una vez al año)
+DECISIONES_BANXICO = ["2026-12-17", "2027-02-11", "2027-03-18", "2027-05-06", "2027-06-24", "2027-08-12", "2027-09-23", "2027-11-04", "2027-12-16"]
+# Contratos de Kalshi sobre cada decisión de la Fed: datos públicos, sin llave
+KALSHI_URL = "https://external-api.kalshi.com/trade-api/v2/markets?series_ticker=KXFEDDECISION&status=open&limit=200"
+
 # INEGI, API de indicadores (BIE): clave -> alias
 # Claves tomadas del constructor de consultas del BIE (inegi.org.mx/servicios/api-indicadores), con su rango plausible
 INEGI = {

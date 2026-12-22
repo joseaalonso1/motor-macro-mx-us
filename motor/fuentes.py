@@ -24,7 +24,7 @@ def banxico(token, desde, hasta, series, avisos, revision):
     filas = []
     for s in js["bmx"]["series"]:
         alias, palabra = series[s["idSerie"]]
-        titulo = s.get("titulo", "")
+        titulo = " ".join(s.get("titulo", "").split())
         ok = palabra.lower() in titulo.lower()
         revision.append({"fuente": "Banxico", "clave": s["idSerie"], "alias": alias, "titulo": titulo, "valida": ok})
         if not ok:
@@ -142,3 +142,27 @@ def respaldar(largo, respaldo, avisos, rezago=3, origen="FRED"):
             # La fuente principal manda; el respaldo solo completa las fechas anteriores a su primer dato (historia larga)
             salida.append(alt[alt["fecha"] < prim["fecha"].min()])
     return pd.concat(salida, ignore_index=True)
+
+
+def kalshi(avisos):
+    # Probabilidad de cada decisión de la Fed: punto medio entre compra y venta, normalizado a 100 dentro de cada reunión
+    try: mercados = _get(config.KALSHI_URL).json()["markets"]
+    except Exception as e:
+        avisos.append(f"Kalshi: {e}"); return []
+    grupo = {}
+    for m in mercados:
+        # Terminación del contrato: H0 mantiene, H25 y H26 suben, C25 y C26 bajan
+        fin = m["ticker"].rsplit("-", 1)[-1]
+        clave = "igual" if fin == "H0" else {"H": "sube", "C": "baja"}.get(fin[0])
+        compra, venta = pd.to_numeric(m.get("yes_bid_dollars"), errors="coerce"), pd.to_numeric(m.get("yes_ask_dollars"), errors="coerce")
+        if clave is None or pd.isna(compra) or pd.isna(venta): continue
+        # El contrato cierra un minuto antes del anuncio: su fecha es la de la decisión
+        g = grupo.setdefault(m["close_time"][:10], {"sube": 0.0, "igual": 0.0, "baja": 0.0, "n": 0})
+        g[clave] += (compra + venta) / 2; g["n"] += 1
+    salida = []
+    for f, g in sorted(grupo.items()):
+        total = g["sube"] + g["igual"] + g["baja"]
+        # Se descarta una reunión incompleta o con precios incoherentes: la suma debe quedar cerca de 1
+        if g["n"] < 5 or not 0.85 <= total <= 1.2: avisos.append(f"Kalshi {f}: {g['n']} contratos, suma {total:.2f}, descartada"); continue
+        salida.append({"f": f, **{k: g[k] / total * 100 for k in ("sube", "igual", "baja")}})
+    return salida

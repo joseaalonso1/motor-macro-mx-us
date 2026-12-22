@@ -35,7 +35,7 @@ def real():
     avisos, revision, partes = [], [], []
     tb, ti = os.environ.get("BANXICO_TOKEN"), os.environ.get("INEGI_TOKEN")
     if tb:
-        for grupo in (config.BANXICO, config.BANXICO_FX_EXPECT):
+        for grupo in (config.BANXICO, config.BANXICO_FX_EXPECT, config.BANXICO_TASA_EXPECT):
             try: partes.append(fuentes.banxico(tb, dt.date.fromisoformat(config.INICIO_HISTORIA), hoy, grupo, avisos, revision))
             except Exception as e: avisos.append(f"Banxico: {e}")
     else: avisos.append("Falta BANXICO_TOKEN: no hay datos de México")
@@ -64,6 +64,8 @@ def main():
     else: largo, revision, avisos = real()
     if largo.empty: sys.exit("Sin datos de ninguna fuente: " + "; ".join(avisos))
     res = calculos.calcular(largo, dt.date.today(), avisos)
+    # Próxima decisión de tasa: encuesta de Banxico para México y mercado de predicción para EUA
+    res["probabilidad"] = calculos.probabilidades(largo, [] if es_demo else fuentes.kalshi(avisos), dt.date.today())
     salida = {"actualizado": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "demo": es_demo, **res, "avisos": avisos}
     destino = SALIDA / ("demo" if es_demo else "")
     destino.mkdir(parents=True, exist_ok=True)

@@ -17,12 +17,8 @@ jobs:
       - run: python -m motor.descubrir SR 13500 17800 "fondeo"
         env:
           BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
-      # Prueba de acceso a Kalshi, sin llave
-      - run: |
-          curl -sS "https://external-api.kalshi.com/trade-api/v2/markets?series_ticker=KXFEDDECISION&status=open&limit=200" -o docs/data/kalshi_prueba.json -w "%{http_code}\n" || true
-          head -c 3000 docs/data/kalshi_prueba.json
       - run: |
           git config user.name "motor-macro"
           git config user.email "motor-macro@users.noreply.github.com"
-          git add docs/data/descubrimiento.json docs/data/kalshi_prueba.json
+          git add docs/data/descubrimiento.json
           git diff --cached --quiet || (git commit -m "descubrimiento de series" && git pull -q --rebase origin main && git push)

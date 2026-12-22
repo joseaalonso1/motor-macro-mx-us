@@ -252,3 +252,31 @@ def calcular(largo, hasta, avisos):
                                  "politica_pb": None if v("tasa_objetivo") is None or v("fed_medio") is None else (v("tasa_objetivo") - v("fed_medio")) * 100})
     return {"percentiles": pct, "pares": pares, "reales_mercado": reales_mercado, "reales_encuesta": reales_encuesta, "carry": carry, "indicadores": indicadores,
             "ex_ante_politica": ex_ante, "volatilidad_fx": vol, "macro": macro, "macro_us_extra": extra_us}
+
+
+def _a_cien(p):
+    # Redondea a enteros que suman 100 (mayor residuo)
+    k = list(p); e = {x: int(p[x]) for x in k}
+    for x in sorted(k, key=lambda x: p[x] - e[x], reverse=True)[:100 - sum(e.values())]: e[x] += 1
+    return e
+
+
+def probabilidades(largo, kalshi, hoy):
+    # Próxima decisión de cada banco central. EUA: precios de mercado por reunión. México: porcentaje de analistas de la
+    # encuesta para el cierre del trimestre en que cae la decisión; puede abarcar más de una, así que no es probabilidad pura.
+    hoy = pd.Timestamp(hoy); trim = lambda f: f.year * 4 + f.quarter
+    us = next(({"f": r["f"], **_a_cien({k: r[k] for k in ("sube", "igual", "baja")})} for r in kalshi if pd.Timestamp(r["f"]) >= hoy), None)
+    if us: us["fuente"] = "Kalshi, punto medio de compra y venta"
+    mx, prox = None, next((d for d in map(pd.Timestamp, config.DECISIONES_BANXICO) if d >= hoy), None)
+    enc = largo[largo["alias"] == "tasa_igual_t0"]
+    if prox is not None and not enc.empty:
+        mes = enc["fecha"].max(); h = trim(prox) - trim(mes)
+        val = {k: largo[(largo["alias"] == f"tasa_{k}_t{h}") & (largo["fecha"] == mes)]["valor"] for k in ("sube", "igual", "baja")}
+        if all(len(x) for x in val.values()) and 98 <= sum(x.iloc[-1] for x in val.values()) <= 102:
+            total = sum(x.iloc[-1] for x in val.values()); fin = prox + pd.offsets.QuarterEnd(0)
+            # La encuesta se levanta en la primera mitad del mes: si la tasa cambió después, sus respuestas parten de otra tasa
+            obj = largo[largo["alias"] == "tasa_objetivo"].sort_values("fecha"); base = obj[obj["fecha"] <= mes + pd.Timedelta(days=3)]["valor"]
+            mx = {"f": prox.strftime("%Y-%m-%d"), **_a_cien({k: x.iloc[-1] / total * 100 for k, x in val.items()}), "cierre": fin.strftime("%Y-%m-%d"), "encuesta": mes.strftime("%Y-%m"),
+                  "decisiones": sum(hoy <= pd.Timestamp(d) <= fin for d in config.DECISIONES_BANXICO), "vigente": bool(len(base) and abs(base.iloc[-1] - obj["valor"].iloc[-1]) < 0.001),
+                  "fuente": "Encuesta de Banxico, porcentaje de analistas"}
+    return {"mx": mx, "us": us}

@@ -1,12 +1,12 @@
 [
  {
-  "clave": "SP74629",
-  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Servicios Otros Servicios",
+  "clave": "SP74627",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Mercancías Mercancías no Alimenticias",
   "fin": "01/11/2026"
  },
  {
-  "clave": "SP74638",
-  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente Energéticos y Tarifas Autorizadas por el Gobierno",
+  "clave": "SP74636",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Servicios Otros Servicios",
   "fin": "16/11/2026"
  },
  {
@@ -15,33 +15,8 @@
   "fin": "16/11/2026"
  },
  {
-  "clave": "SP74625",
-  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente",
-  "fin": "01/11/2026"
- },
- {
-  "clave": "SP74630",
-  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente",
-  "fin": "01/11/2026"
- },
- {
-  "clave": "SP74628",
-  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Servicios",
-  "fin": "01/11/2026"
- },
- {
-  "clave": "SP74639",
-  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente Energéticos y Tarifas Autorizadas por el Gobierno Tarifas Autorizadas por el Gobierno",
-  "fin": "16/11/2026"
- },
- {
-  "clave": "SP74626",
-  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Mercancías",
-  "fin": "01/11/2026"
- },
- {
-  "clave": "SP74631",
-  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente Energéticos y Tarifas Autorizadas por el Gobierno",
+  "clave": "SP74629",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Servicios Otros Servicios",
   "fin": "01/11/2026"
  },
  {
@@ -50,23 +25,33 @@
   "fin": "16/11/2026"
  },
  {
+  "clave": "SP74638",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente Energéticos y Tarifas Autorizadas por el Gobierno",
+  "fin": "16/11/2026"
+ },
+ {
+  "clave": "SP74639",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente Energéticos y Tarifas Autorizadas por el Gobierno Tarifas Autorizadas por el Gobierno",
+  "fin": "16/11/2026"
+ },
+ {
   "clave": "SP74632",
   "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente",
   "fin": "16/11/2026"
  },
  {
-  "clave": "SP74635",
+  "clave": "SP74628",
   "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Servicios",
-  "fin": "16/11/2026"
+  "fin": "01/11/2026"
  },
  {
-  "clave": "SP74636",
-  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Servicios Otros Servicios",
-  "fin": "16/11/2026"
+  "clave": "SP74630",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente",
+  "fin": "01/11/2026"
  },
  {
-  "clave": "SP74627",
-  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Mercancías Mercancías no Alimenticias",
+  "clave": "SP74626",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Mercancías",
   "fin": "01/11/2026"
  },
  {
@@ -75,13 +60,23 @@
   "fin": "16/11/2026"
  },
  {
-  "clave": "SP74640",
-  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente Energéticos y Tarifas Autorizadas por el Gobierno Tarifas Autorizadas por el Gobierno",
+  "clave": "SP74631",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente Energéticos y Tarifas Autorizadas por el Gobierno",
   "fin": "01/11/2026"
  },
  {
-  "clave": "SP74661",
-  "titulo": "Inflación Subyacente (nueva definición) Acumulada en el año",
+  "clave": "SP74635",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Servicios",
+  "fin": "16/11/2026"
+ },
+ {
+  "clave": "SP74625",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente",
+  "fin": "01/11/2026"
+ },
+ {
+  "clave": "SP74640",
+  "titulo": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente Energéticos y Tarifas Autorizadas por el Gobierno Tarifas Autorizadas por el Gobierno",
   "fin": "01/11/2026"
  },
  {
@@ -90,8 +85,8 @@
   "fin": "01/11/2026"
  },
  {
-  "clave": "SP74663",
-  "titulo": "Inflación No subyacente (nueva definición) Mensual",
+  "clave": "SP74661",
+  "titulo": "Inflación Subyacente (nueva definición) Acumulada en el año",
   "fin": "01/11/2026"
  },
  {
@@ -100,13 +95,18 @@
   "fin": "01/11/2026"
  },
  {
-  "clave": "SP74660",
-  "titulo": "Inflación Subyacente (nueva definición) Mensual",
+  "clave": "SP74663",
+  "titulo": "Inflación No subyacente (nueva definición) Mensual",
   "fin": "01/11/2026"
  },
  {
   "clave": "SP74662",
   "titulo": "Inflación Subyacente (nueva definición) Anual",
+  "fin": "01/11/2026"
+ },
+ {
+  "clave": "SP74660",
+  "titulo": "Inflación Subyacente (nueva definición) Mensual",
   "fin": "01/11/2026"
  }
 ]

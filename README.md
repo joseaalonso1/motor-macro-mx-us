@@ -12,6 +12,8 @@ Motor diario de datos de tasas de México y Estados Unidos. Corre en GitHub Acti
 
 **Próxima decisión de tasa.** Para la Fed, el precio medio de los contratos de Kalshi de esa reunión, normalizado a 100. Para Banxico, el porcentaje de analistas de su encuesta que ve la tasa por encima, igual o por debajo de la vigente al cierre del trimestre de la decisión. No son comparables: lo segundo mide opiniones, puede abarcar dos decisiones y se marca `vigente: false` si la tasa cambió después de la encuesta.
 
+**Inflación por componente.** General, subyacente y no subyacente. En México la no subyacente es de Banxico (SP74665). En EUA es una estimación propia: alimentos y energía ponderados por su importancia relativa en el CPI. Las definiciones difieren: la subyacente de EUA excluye todos los alimentos y la de México solo los agropecuarios.
+
 ## Fuentes
 
 | Fuente | Datos | Llave |

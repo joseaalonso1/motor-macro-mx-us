@@ -77,6 +77,17 @@ def anual(largo, alias):
     return {"valor": round((s.iloc[-1] / previo - 1) * 100, 2), "fecha": s.index[-1].strftime("%Y-%m-%d")}
 
 
+def no_subyacente_us(largo):
+    # Variación a 12 meses de alimentos y energía, promediada con su peso relativo; solo meses en que existen ambas
+    partes = []
+    for alias, peso in config.PESO_CPI.items():
+        x = largo[largo["alias"] == alias].drop_duplicates("fecha", keep="last").set_index("fecha")["valor"].sort_index()
+        if x.empty: return pd.DataFrame(columns=["fecha", "alias", "valor"])
+        partes.append(((x / x.shift(freq=pd.DateOffset(years=1)).reindex(x.index) - 1) * 100) * peso)
+    r = (partes[0] + partes[1]).dropna() / sum(config.PESO_CPI.values())
+    return pd.DataFrame({"fecha": r.index, "alias": "cpi_no_sub_anual", "valor": r.to_numpy()})
+
+
 def con_previo(largo, alias, variacion=False):
     # Último dato y el inmediato anterior de la misma serie (nivel, o variación a 12 meses si es un índice)
     s = largo[largo["alias"] == alias].set_index("fecha")["valor"].sort_index()
@@ -238,9 +249,13 @@ def calcular(largo, hasta, avisos):
         pib_mx = {**op, "oportuno": True, "previo": pib_mx["valor"] if pib_mx else None, "fecha_previo": pib_mx["fecha"] if pib_mx else None}
     infl_mx = con_previo(largo, "inflacion_anual_inegi") or con_previo(largo, "inflacion_anual")
     sub_mx = con_previo(largo, "subyacente_anual_inegi") or con_previo(largo, "subyacente_anual")
+    # No subyacente: la de México es de Banxico; la de EUA se estima con alimentos y energía ponderados por su peso en el CPI
+    nos_us = con_previo(pd.concat([largo, no_subyacente_us(largo)], ignore_index=True), "cpi_no_sub_anual")
+    if nos_us: nos_us["estimada"] = True
     macro = [
         {"nombre": "Inflación general anual", "mx": infl_mx, "us": con_previo(largo, "cpi_indice", True)},
         {"nombre": "Inflación subyacente anual", "mx": sub_mx, "us": con_previo(largo, "cpi_sub_indice", True)},
+        {"nombre": "Inflación no subyacente anual", "mx": con_previo(largo, "no_subyacente_anual"), "us": nos_us},
         {"nombre": "Desempleo", "mx": con_previo(largo, "desempleo_mx"), "us": con_previo(largo, "desempleo_us")},
         {"nombre": "PIB anual", "mx": pib_mx, "us": con_previo(largo, "pib_us_indice", True)},
     ]

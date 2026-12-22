@@ -14,6 +14,7 @@ BANXICO = {
     "SR14195": ("expect_infl_12m", "12 meses"),
     "SP30578": ("inflacion_anual", "anual"),
     "SP74662": ("subyacente_anual", "subyacente"),
+    "SP74665": ("no_subyacente_anual", "no subyacente"),
     "SR17692": ("igae_indice", "actividad"),
 }
 
@@ -64,8 +65,12 @@ FRED_RESPALDO = {"DGS1MO": "ust_1m", "DGS1": "ust_1a", "DGS2": "ust_2", "DGS10":
                  "EFFR": "effr", "DFEDTARL": "fed_min", "DFEDTARU": "fed_max"}
 # Series adicionales que solo existen en FRED
 FRED_EXTRA = {"MICH": "mich_infl_1a", "EXPINF1YR": "cleveland_infl_1a", "T10YIE": "breakeven_10_fred", "SOFR": "sofr",
-              "CPIAUCSL": "cpi_indice", "CPILFESL": "cpi_sub_indice", "PCEPILFE": "pce_sub_indice", "UNRATE": "desempleo_us",
+              "CPIAUCSL": "cpi_indice", "CPILFESL": "cpi_sub_indice", "CPIUFDSL": "cpi_alim_indice", "CPIENGSL": "cpi_ener_indice", "PCEPILFE": "pce_sub_indice", "UNRATE": "desempleo_us",
               "PAYEMS": "nomina_us", "GDPC1": "pib_us_indice", "LRUNTTTTMXM156S": "desempleo_mx_ocde"}
+
+# Peso de alimentos y energía en el CPI (importancia relativa del BLS, redondeada, 2026). El BLS no publica una inflación
+# no subyacente: el motor la estima con estos pesos, que cambian poco de un año a otro.
+PESO_CPI = {"cpi_alim_indice": 13.6, "cpi_ener_indice": 6.4}
 
 # Historia de la tasa real ex ante de política: desde esta fecha
 INICIO_HISTORIA = "2019-01-01"

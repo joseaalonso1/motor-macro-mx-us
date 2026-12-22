@@ -1,6 +1,13 @@
 [
  {
   "fuente": "Banxico",
+  "clave": "SP30578",
+  "alias": "inflacion_anual",
+  "titulo": "Índice Nacional de Precios al consumidor variación anual",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
   "clave": "SF44071",
   "alias": "bono_m_10",
   "titulo": "Valores Gubernamentales Resultados de la subasta semanal Tasa de rendimiento Bono tasa fija 10 años",
@@ -8,9 +15,23 @@
  },
  {
   "fuente": "Banxico",
-  "clave": "SP74662",
-  "alias": "subyacente_anual",
-  "titulo": "Inflación Subyacente (nueva definición) Anual",
+  "clave": "SP74665",
+  "alias": "no_subyacente_anual",
+  "titulo": "Inflación No subyacente (nueva definición) Anual",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SF331451",
+  "alias": "tiie_fondeo",
+  "titulo": "TIIE de Fondeo a Un Día Hábil Bancario, Mediana ponderada por volumen",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SF43718",
+  "alias": "fix",
+  "titulo": "Tipo de cambio Pesos por dólar E.U.A. Tipo de cambio para solventar obligaciones denominadas en moneda extranjera Fecha de determinación (FIX)",
   "valida": true
  },
  {
@@ -36,9 +57,9 @@
  },
  {
   "fuente": "Banxico",
-  "clave": "SF43718",
-  "alias": "fix",
-  "titulo": "Tipo de cambio Pesos por dólar E.U.A. Tipo de cambio para solventar obligaciones denominadas en moneda extranjera Fecha de determinación (FIX)",
+  "clave": "SF43936",
+  "alias": "cetes_28",
+  "titulo": "Valores gubernamentales Resultados de la subasta semanal Tasa de rendimiento Cetes a 28 días",
   "valida": true
  },
  {
@@ -50,37 +71,16 @@
  },
  {
   "fuente": "Banxico",
-  "clave": "SF43936",
-  "alias": "cetes_28",
-  "titulo": "Valores gubernamentales Resultados de la subasta semanal Tasa de rendimiento Cetes a 28 días",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SF331451",
-  "alias": "tiie_fondeo",
-  "titulo": "TIIE de Fondeo a Un Día Hábil Bancario, Mediana ponderada por volumen",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SP30578",
-  "alias": "inflacion_anual",
-  "titulo": "Índice Nacional de Precios al consumidor variación anual",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SP74665",
-  "alias": "no_subyacente_anual",
-  "titulo": "Inflación No subyacente (nueva definición) Anual",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
   "clave": "SF43945",
   "alias": "cetes_364",
   "titulo": "Valores gubernamentales Resultados de la subasta semanal Tasa de rendimiento Cetes a 364 días",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SP74662",
+  "alias": "subyacente_anual",
+  "titulo": "Inflación Subyacente (nueva definición) Anual",
   "valida": true
  },
  {
@@ -99,37 +99,9 @@
  },
  {
   "fuente": "Banxico",
-  "clave": "SR14727",
-  "alias": "tasa_sube_t2",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de dos trimestres (trimestre t+2) Por encima de la tasa objetivo",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
   "clave": "SR14728",
   "alias": "tasa_igual_t2",
   "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de dos trimestres (trimestre t+2) Igual a la tasa objetivo",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SR14724",
-  "alias": "tasa_sube_t1",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Siguiente trimestre (trimestre t+1) Por encima de la tasa objetivo",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SR14723",
-  "alias": "tasa_baja_t0",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Trimestre actual (trimestre t) Por debajo de la tasa objetivo",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SR14729",
-  "alias": "tasa_baja_t2",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de dos trimestres (trimestre t+2) Por debajo de la tasa objetivo",
   "valida": true
  },
  {
@@ -141,9 +113,9 @@
  },
  {
   "fuente": "Banxico",
-  "clave": "SR14725",
-  "alias": "tasa_igual_t1",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Siguiente trimestre (trimestre t+1) Igual a la tasa objetivo",
+  "clave": "SR14724",
+  "alias": "tasa_sube_t1",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Siguiente trimestre (trimestre t+1) Por encima de la tasa objetivo",
   "valida": true
  },
  {
@@ -155,9 +127,37 @@
  },
  {
   "fuente": "Banxico",
+  "clave": "SR14729",
+  "alias": "tasa_baja_t2",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de dos trimestres (trimestre t+2) Por debajo de la tasa objetivo",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SR14727",
+  "alias": "tasa_sube_t2",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de dos trimestres (trimestre t+2) Por encima de la tasa objetivo",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
   "clave": "SR14726",
   "alias": "tasa_baja_t1",
   "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Siguiente trimestre (trimestre t+1) Por debajo de la tasa objetivo",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SR14723",
+  "alias": "tasa_baja_t0",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Trimestre actual (trimestre t) Por debajo de la tasa objetivo",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SR14725",
+  "alias": "tasa_igual_t1",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Siguiente trimestre (trimestre t+1) Igual a la tasa objetivo",
   "valida": true
  }
 ]

@@ -1,6 +1,8 @@
-# Modelos de precios: insumos y estimación. Se lanza a mano mientras se valida
+# Modelos de precios: insumos y estimación. Corre tras la inflación mensual (días 7 a 12) y tras el IGAE (día 26)
 name: modelos
 on:
+  schedule:
+    - cron: "37 13 7-12,26 * *"
   workflow_dispatch:
 permissions:
   contents: write

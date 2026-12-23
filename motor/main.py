@@ -68,6 +68,8 @@ def main():
     res["probabilidad"] = calculos.probabilidades(largo, [] if es_demo else fuentes.kalshi(avisos), dt.date.today())
     # Quincena de inflación y sorpresa contra lo esperado
     res["quincena"] = calculos.quincena(largo)
+    # Qué suma y qué resta en la subyacente, según la última estimación mensual
+    res["descomposicion"] = calculos.descomposicion(SALIDA / "modelo" / "phillips.json", avisos)
     salida = {"actualizado": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "demo": es_demo, **res, "avisos": avisos}
     destino = SALIDA / ("demo" if es_demo else "")
     destino.mkdir(parents=True, exist_ok=True)

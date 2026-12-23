@@ -1,5 +1,6 @@
 # Cálculos: diferenciales nominales, tasas reales ex ante, primas de inflación y carry ex ante no cubierto.
 # Todas las tasas en por ciento anual; los diferenciales en puntos base.
+import json, math, pathlib
 import pandas as pd
 from . import config
 
@@ -333,3 +334,17 @@ def quincena(largo):
         sal["en_curso"] = {"mes": ini.strftime("%Y-%m"), "esperado": r2(esp), "sin_cambio_2q": r2((nivel / base - 1) * 100), "requerido_2q": r2((req / nivel - 1) * 100),
                            "encuesta": (ini if ini in e0.index else ini - pd.DateOffset(months=1)).strftime("%Y-%m")}
     return sal
+
+
+def descomposicion(ruta, avisos):
+    # Barras de la subyacente contra la meta de 3%, tomadas de la última curva de Phillips. Es una descomposición, no causalidad
+    try: d = json.loads(pathlib.Path(ruta).read_text()); u, ic = d["ultimo"], d["ic90"]
+    except Exception as e: avisos.append(f"Descomposición de la subyacente: {type(e).__name__}"); return None
+    # El modelo suma en logaritmos; el total se publica como variación porcentual, igual que el INEGI
+    total = round(100 * (math.exp(u["subyacente"] / 100) - 1), 2); partes = []
+    for k, n in (("expectativas", "Expectativas"), ("actividad", "Actividad"), ("tipo de cambio", "Tipo de cambio"), ("costos externos", "Costos externos")):
+        # El peso de las expectativas es un supuesto del modelo, por eso no lleva intervalo
+        partes.append({"n": n, "v": round(u[k], 2), "ic": None if k == "expectativas" else [round(x, 2) for x in ic[k]]})
+    # Constante, impuestos, ajuste estacional y paso de logaritmos a porcentaje quedan en lo no explicado, para que todo sume
+    partes.append({"n": "No explicado", "v": round(total - 3 - sum(p["v"] for p in partes), 2), "ic": None})
+    return {"fecha": d["hasta"], "total": total, "meta": 3.0, "partes": partes}

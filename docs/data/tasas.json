@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T18:37:53Z",
+ "actualizado": "2026-12-23T20:22:31Z",
  "demo": false,
  "percentiles": {
   "vol_3m": {
@@ -5604,6 +5604,47 @@
    "requerido_2q": -1.26,
    "encuesta": "2026-12"
   }
+ },
+ "descomposicion": {
+  "fecha": "2026-11",
+  "total": 3.65,
+  "meta": 3.0,
+  "partes": [
+   {
+    "n": "Expectativas",
+    "v": 0.75,
+    "ic": null
+   },
+   {
+    "n": "Actividad",
+    "v": 0.09,
+    "ic": [
+     -0.06,
+     0.24
+    ]
+   },
+   {
+    "n": "Tipo de cambio",
+    "v": -0.75,
+    "ic": [
+     -1.23,
+     -0.46
+    ]
+   },
+   {
+    "n": "Costos externos",
+    "v": -0.27,
+    "ic": [
+     -0.41,
+     -0.09
+    ]
+   },
+   {
+    "n": "No explicado",
+    "v": 0.83,
+    "ic": null
+   }
+  ]
  },
  "avisos": []
 }

@@ -1,0 +1,28 @@
+# Modelos de precios: insumos y estimación. Se lanza a mano mientras se valida
+name: modelos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: modelos
+jobs:
+  estimar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m motor.modelos.insumos
+        env:
+          BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      - run: |
+          git config user.name "motor-macro"
+          git config user.email "motor-macro@users.noreply.github.com"
+          git add docs/data/modelo
+          git diff --cached --quiet || (git commit -m "modelo de precios $(date -u +%Y-%m-%d)" && git pull -q --rebase origin main && git push)

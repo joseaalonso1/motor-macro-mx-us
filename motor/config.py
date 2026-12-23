@@ -29,6 +29,8 @@ BANXICO_FX_EXPECT = {
 # al cierre del trimestre actual (t), del siguiente (t+1) y del que sigue (t+2). Mide opiniones por trimestre, no por decisión.
 BANXICO_TASA_EXPECT = {f"SR{14721 + 3 * h + i}": (f"tasa_{a}_t{h}", f"(trimestre t{'+' + str(h) if h else ''}) {txt}")
                        for h in range(3) for i, (a, txt) in enumerate([("sube", "por encima"), ("igual", "igual a"), ("baja", "por debajo")])}
+# Resultados de subasta: Banxico los publica antes de su fecha de liquidación
+SUBASTAS = {"cetes_28", "cetes_364", "bono_m_10", "udibono_10"}
 # Días de anuncio de Banxico, de su calendario oficial 2027 (se actualiza una vez al año)
 DECISIONES_BANXICO = ["2026-12-17", "2027-02-11", "2027-03-18", "2027-05-06", "2027-06-24", "2027-08-12", "2027-09-23", "2027-11-04", "2027-12-16"]
 # Contratos de Kalshi sobre cada decisión de la Fed: datos públicos, sin llave

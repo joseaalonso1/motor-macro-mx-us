@@ -19,7 +19,8 @@ def _get(url, **kw):
 def banxico(token, desde, hasta, series, avisos, revision):
     # Descarga del SIE en una sola llamada; valida que el título contenga la palabra esperada
     ids = ",".join(series)
-    url = f"https://www.banxico.org.mx/SieAPIRest/service/v1/series/{ids}/datos/{desde:%Y-%m-%d}/{hasta:%Y-%m-%d}"
+    # El SIE fecha la subasta con su liquidación, días después de conocerse: se pide una semana más para no perderla
+    url = f"https://www.banxico.org.mx/SieAPIRest/service/v1/series/{ids}/datos/{desde:%Y-%m-%d}/{hasta + dt.timedelta(days=7):%Y-%m-%d}"
     js = _get(url, headers={"Bmx-Token": token}).json()
     filas = []
     for s in js["bmx"]["series"]:
@@ -32,7 +33,11 @@ def banxico(token, desde, hasta, series, avisos, revision):
             continue
         for d in s.get("datos", []):
             v = pd.to_numeric(d["dato"].replace(",", ""), errors="coerce")
-            if pd.notna(v): filas.append((pd.to_datetime(d["fecha"], dayfirst=True), alias, float(v)))
+            if pd.isna(v): continue
+            f, tope = pd.to_datetime(d["fecha"], dayfirst=True), pd.Timestamp(hasta)
+            # Solo las subastas pueden venir con fecha futura; se registran con la de hoy para no adelantar el calendario
+            if f > tope and alias not in config.SUBASTAS: continue
+            filas.append((min(f, tope), alias, float(v)))
     return pd.DataFrame(filas, columns=["fecha", "alias", "valor"])
 
 

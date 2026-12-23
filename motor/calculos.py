@@ -296,3 +296,38 @@ def probabilidades(largo, kalshi, hoy):
                   "decisiones": sum(hoy <= pd.Timestamp(d) <= fin for d in config.DECISIONES_BANXICO), "vigente": bool(len(base) and abs(base.iloc[-1] - obj["valor"].iloc[-1]) < 0.001),
                   "fuente": "Encuesta de Banxico, porcentaje de analistas"}
     return {"mx": mx, "us": us}
+
+
+def quincena(largo):
+    # Inflación quincenal de México, su sorpresa contra el consenso y lo que implica para el mes contra la media de la encuesta de Banxico
+    def s(alias):
+        x = largo[largo["alias"] == alias].drop_duplicates("fecha", keep="last").set_index("fecha")["valor"].sort_index()
+        return x
+    r2 = lambda v: None if v is None or pd.isna(v) else round(float(v), 2)
+    ga, sa, na, gq, sq = (s(a) for a in ("inpc_q_anual", "inpc_sub_q_anual", "inpc_nos_q_anual", "inpc_q", "inpc_sub_q"))
+    if any(len(x) < 3 for x in (ga, sa, na, gq, sq)): return None
+    u = ga.index[-1]; clave = u.strftime("%Y-%m-%d"); cons = config.CONSENSO_QUINCENA.get(clave)
+    def dato(anual_, q, i):
+        esp = cons[i] if cons and i is not None else None
+        return {"anual": r2(anual_.get(u)), "anual_previa": r2(anual_.iloc[-2]), "quincenal": r2(q.get(u)) if q is not None else None,
+                "esperado": esp, "sorpresa": r2(q.get(u) - esp) if esp is not None and u in q.index else None}
+    corte = u - pd.DateOffset(years=3)
+    sal = {"fecha": clave, "q": 1 if u.day == 1 else 2, "general": dato(ga, gq, 0), "subyacente": dato(sa, sq, 1), "no_subyacente": dato(na, None, None),
+           "fuente_esperado": cons[2] if cons else None,
+           "historia": [{"f": f.strftime("%Y-%m-%d"), "g": r2(ga[f]), "s": r2(sa.get(f)), "n": r2(na.get(f))} for f in ga.index[ga.index >= corte]]}
+    # Último mes completo contra la media de la encuesta de ese mismo mes, y el tamaño típico del error en dos años
+    m, e0, em, e1, im, iq = (s(a) for a in ("inpc_m", "esp_m_t0", "esp_m_t0_mediana", "esp_m_t1", "inpc_m_indice", "inpc_q_indice"))
+    par = pd.concat([m.rename("d"), e0.rename("e")], axis=1).dropna()
+    if not par.empty:
+        f, d = par.index[-1], par.iloc[-1]; err = (par["d"] - par["e"]).iloc[-25:-1].abs()
+        sal["mes"] = {"fecha": f.strftime("%Y-%m-%d"), "mensual": r2(d["d"]), "esperado": r2(d["e"]), "mediana": r2(em.get(f)), "sorpresa": r2(d["d"] - d["e"]),
+                      "error_tipico": r2(err.mean()) if len(err) >= 12 else None, "fuente_esperado": "Encuesta de Banxico, media"}
+    # Mes en curso, solo con su primera quincena: inflación mensual si la segunda no cambia, y la que haría falta para cumplir la encuesta
+    ini = pd.Timestamp(u.year, u.month, 1); base = im.get(ini - pd.DateOffset(months=1))
+    esp = e0.get(ini) if ini in e0.index else e1.get(ini - pd.DateOffset(months=1))
+    if u.day == 1 and base and u in iq.index and esp is not None and not pd.isna(esp):
+        # El índice del mes es el promedio de sus dos quincenas
+        nivel = iq[u]; req = 2 * base * (1 + esp / 100) - nivel
+        sal["en_curso"] = {"mes": ini.strftime("%Y-%m"), "esperado": r2(esp), "sin_cambio_2q": r2((nivel / base - 1) * 100), "requerido_2q": r2((req / nivel - 1) * 100),
+                           "encuesta": (ini if ini in e0.index else ini - pd.DateOffset(months=1)).strftime("%Y-%m")}
+    return sal

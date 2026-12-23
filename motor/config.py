@@ -45,6 +45,18 @@ INEGI = {
     "736183": ("pib_mx_anual", (-30, 30)),             # PIB trimestral, desestacionalizado, variación anual (cifra completa)
     "798955": ("pib_mx_oportuno_anual", (-30, 30)),    # Estimación oportuna del PIB, desestacionalizada, variación anual
 }
+# INPC quincenal y mensual: variación del periodo, variación anual e índice. La quincena sale el mismo día en que el INEGI la publica
+INEGI.update({
+    "910427": ("inpc_q", (-5, 10)), "910428": ("inpc_sub_q", (-5, 10)),                                             # variación quincenal
+    "910438": ("inpc_q_anual", (-5, 30)), "910439": ("inpc_sub_q_anual", (-5, 30)), "910442": ("inpc_nos_q_anual", (-20, 60)),  # variación anual de la quincena
+    "910420": ("inpc_q_indice", (100, 400)), "910392": ("inpc_m_indice", (100, 400)),
+    "910399": ("inpc_m", (-5, 10)), "910400": ("inpc_sub_m", (-5, 10)),                                             # variación mensual
+})
+# Encuesta de Banxico: inflación mensual que esperan los analistas para el mes en curso (t) y el siguiente (t+1)
+BANXICO_INFL_EXPECT = {"SR14222": ("esp_m_t0", "(mes t) media"), "SR14223": ("esp_m_t0_mediana", "(mes t) mediana"), "SR14229": ("esp_m_t1", "(mes t+1) media")}
+# Consenso de la quincena, variación quincenal general y subyacente. Banxico no pregunta por quincenas; Citi sí, pero no tiene API:
+# se captura a mano (mediana) con la fecha de su encuesta. Sin captura, el motor no inventa la sorpresa.
+CONSENSO_QUINCENA = {"2026-12-01": (0.34, 0.36, "Encuesta Citi, 16 dic 2026")}
 # Formatos del INEGI: el del constructor actual (área 0) y dos anteriores como respaldo
 INEGI_URLS = [
     "https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR/{id}/es/0/false/BIE-BISE/2.0/{token}?type=json",

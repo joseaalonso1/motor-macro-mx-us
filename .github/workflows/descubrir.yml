@@ -14,14 +14,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python -m motor.descubrir_inegi 910380 910470
-        env:
-          INEGI_TOKEN: ${{ secrets.INEGI_TOKEN }}
-      - run: python -m motor.descubrir SR 13900 14260 "inflación"
+      - run: python -m motor.descubrir SR 14260 14440 "inflación mensual" "subyacente" "medi"
         env:
           BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
       - run: |
           git config user.name "motor-macro"
           git config user.email "motor-macro@users.noreply.github.com"
-          git add docs/data/descubrimiento.json docs/data/descubrimiento_inegi.json
+          git add docs/data/descubrimiento.json
           git diff --cached --quiet || (git commit -m "descubrimiento de series" && git pull -q --rebase origin main && git push)

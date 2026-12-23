@@ -1,10 +1,11 @@
-# Corre el motor dos veces por día hábil y publica docs/data/tasas.json en el repositorio.
-# 13:17 UTC = 7:17 en CDMX (tras el cierre previo del Tesoro); 23:47 UTC = 17:47 en CDMX (datos del día de Banxico y del Tesoro).
+# Corre el motor cada hora en día hábil y publica docs/data/tasas.json en el repositorio.
+# GitHub retrasa a veces horas los horarios; con varios intentos, la tardanza de uno la cubre el siguiente.
+# 12:23 UTC = 6:23 en CDMX (tras el INEGI) a 23:23 UTC = 17:23; 01:41 UTC = 19:41 en CDMX (cierre del Tesoro).
 name: motor
 on:
   schedule:
-    - cron: "17 13 * * 1-5"
-    - cron: "47 23 * * 1-5"
+    - cron: "23 12-23 * * 1-5"
+    - cron: "41 1 * * 2-6"
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,9 +29,10 @@ jobs:
           BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
           INEGI_TOKEN: ${{ secrets.INEGI_TOKEN }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-      # Solo hace commit si cambió algún dato
+      # Solo hace commit si cambió algo más que la hora de la corrida
       - run: |
           git config user.name "motor-macro"
           git config user.email "motor-macro@users.noreply.github.com"
           git add docs/data/tasas.json docs/data/series_check.json
-          git diff --cached --quiet || (git commit -m "datos $(date -u +%Y-%m-%dT%H:%MZ)" && git pull -q --rebase origin main && git push)
+          if [ -z "$(git diff --cached -U0 | grep -E '^[+-] ' | grep -v '"actualizado"')" ]; then git reset -q --hard; exit 0; fi
+          (git commit -m "datos $(date -u +%Y-%m-%dT%H:%MZ)" && git pull -q --rebase origin main && git push)

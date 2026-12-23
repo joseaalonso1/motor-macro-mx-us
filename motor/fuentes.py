@@ -59,9 +59,10 @@ def inegi(token, avisos):
             for o in serie["OBSERVATIONS"]:
                 v = pd.to_numeric(o["OBS_VALUE"], errors="coerce")
                 if pd.isna(v): continue
-                y, m = o["TIME_PERIOD"].split("/")
+                y, m, *q = o["TIME_PERIOD"].split("/")
                 mes = (int(m) - 1) * 3 + 1 if trimestral else int(m)
-                f = pd.Timestamp(int(y), mes, 1)
+                # Quincenal (AAAA/MM/01 o 02): la primera se fecha el día 1 y la segunda el 16
+                f = pd.Timestamp(int(y), mes, 16 if q and int(q[0]) == 2 else 1)
                 # Solo la historia que usa el motor: la de los noventa trae inflación de dos dígitos
                 if f >= pd.Timestamp(config.INICIO_HISTORIA): propias.append((f, alias, float(v)))
             if not propias: raise ValueError("serie vacía")

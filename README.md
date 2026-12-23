@@ -18,6 +18,8 @@ Motor diario de datos de tasas de México y Estados Unidos. Corre en GitHub Acti
 
 **Modelo de traspaso cambiario (en validación).** `motor/modelos/traspaso.py` estima cuánto pasa a los precios una depreciación del peso de origen externo: proyecciones locales con el dólar contra economías avanzadas como instrumento, desde julio de 2001. Salida en `docs/data/modelo/traspaso.json`. El instrumento es débil a 12 meses, por lo que se reportan intervalos de Anderson y Rubin; no alimenta los widgets.
 
+**Curva de Phillips de la subyacente (en validación).** `motor/modelos/phillips.py` descompone la inflación subyacente anual en expectativas, actividad, tipo de cambio, costos externos e impuestos, desde 2005. Es una descomposición contable, no causal. Salida en `docs/data/modelo/phillips.json`; no alimenta los widgets.
+
 ## Fuentes
 
 | Fuente | Datos | Llave |

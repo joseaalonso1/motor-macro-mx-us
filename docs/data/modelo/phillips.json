@@ -1,0 +1,942 @@
+{
+ "hasta": "2026-11",
+ "coef": {
+  "l1": {
+   "b": 0.4439,
+   "ee": 0.0654
+  },
+  "l2": {
+   "b": 0.2857,
+   "ee": 0.0655
+  },
+  "c": {
+   "b": 0.0046,
+   "ee": 0.0061
+  },
+  "act": {
+   "b": 0.0015,
+   "ee": 0.0014
+  },
+  "fx1": {
+   "b": 0.0221,
+   "ee": 0.0052
+  },
+  "fx2": {
+   "b": 0.0125,
+   "ee": 0.005
+  },
+  "ext": {
+   "b": 0.1518,
+   "ee": 0.0364
+  },
+  "ali": {
+   "b": 0.0276,
+   "ee": 0.0092
+  },
+  "iva10": {
+   "b": 0.255,
+   "ee": 0.0153
+  },
+  "iva14": {
+   "b": 0.4415,
+   "ee": 0.0079
+  }
+ },
+ "r2": 0.5962,
+ "ultimo": {
+  "base": 0.2057,
+  "expectativas": 0.7473,
+  "actividad": 0.092,
+  "tipo de cambio": -0.747,
+  "costos externos": -0.2689,
+  "impuestos": 0.0001,
+  "no explicado": 0.5536,
+  "subyacente": 3.5828
+ },
+ "ic90": {
+  "base": [
+   -0.2786,
+   0.6514
+  ],
+  "expectativas": [
+   0.7334,
+   0.752
+  ],
+  "actividad": [
+   -0.0617,
+   0.2443
+  ],
+  "tipo de cambio": [
+   -1.2279,
+   -0.4551
+  ],
+  "costos externos": [
+   -0.4071,
+   -0.0919
+  ],
+  "impuestos": [
+   0.0,
+   0.0047
+  ],
+  "no explicado": [
+   0.0242,
+   1.2893
+  ],
+  "subyacente": [
+   3.5828,
+   3.5828
+  ]
+ },
+ "fuera_de_muestra": {
+  "rmse_completo": 0.101,
+  "rmse_simple": 0.1074,
+  "mejora": 0.0602,
+  "dm": 1.5132,
+  "mejora_por_periodo": {
+   "2014-2019": 0.0149,
+   "2020-2022": 0.1374,
+   "2023-": 0.0491
+  }
+ },
+ "aporte_cambiario_peso_constante": {
+  "2026-11": -0.747,
+  "2026-12": -0.7081,
+  "2027-01": -0.6427,
+  "2027-02": -0.5461,
+  "2027-03": -0.4562,
+  "2027-04": -0.3558,
+  "2027-05": -0.2516,
+  "2027-06": -0.1572,
+  "2027-07": -0.0669,
+  "2027-08": 0.0367,
+  "2027-09": 0.1414,
+  "2027-10": 0.2104,
+  "2027-11": 0.262
+ },
+ "alternativas": {
+  "desempleo": {
+   "base": 0.1765,
+   "expectativas": 0.7495,
+   "actividad": 0.4415,
+   "tipo de cambio": -0.8013,
+   "costos externos": -0.2208,
+   "impuestos": 0.0,
+   "no explicado": 0.2373,
+   "subyacente": 3.5828
+  },
+  "expectativa a 12 meses": {
+   "base": 0.1917,
+   "expectativas": 0.8504,
+   "actividad": 0.0505,
+   "tipo de cambio": -0.6298,
+   "costos externos": -0.1698,
+   "impuestos": 0.0,
+   "no explicado": 0.2898,
+   "subyacente": 3.5828
+  },
+  "desde 2012": {
+   "base": 0.259,
+   "expectativas": 0.7476,
+   "actividad": 0.0024,
+   "tipo de cambio": -0.7671,
+   "costos externos": -0.1164,
+   "impuestos": 0.0,
+   "no explicado": 0.4573,
+   "subyacente": 3.5828
+  }
+ },
+ "historia": [
+  {
+   "f": "2020-12",
+   "base": 0.206,
+   "expectativas": 0.57,
+   "actividad": -0.222,
+   "tipo de cambio": 0.546,
+   "costos externos": -0.841,
+   "impuestos": 0.006,
+   "no explicado": 0.468,
+   "subyacente": 3.733
+  },
+  {
+   "f": "2021-01",
+   "base": 0.206,
+   "expectativas": 0.568,
+   "actividad": -0.256,
+   "tipo de cambio": 0.571,
+   "costos externos": -0.802,
+   "impuestos": 0.006,
+   "no explicado": 0.473,
+   "subyacente": 3.766
+  },
+  {
+   "f": "2021-02",
+   "base": 0.206,
+   "expectativas": 0.567,
+   "actividad": -0.288,
+   "tipo de cambio": 0.61,
+   "costos externos": -0.743,
+   "impuestos": 0.006,
+   "no explicado": 0.438,
+   "subyacente": 3.796
+  },
+  {
+   "f": "2021-03",
+   "base": 0.206,
+   "expectativas": 0.566,
+   "actividad": -0.319,
+   "tipo de cambio": 0.566,
+   "costos externos": -0.668,
+   "impuestos": 0.005,
+   "no explicado": 0.685,
+   "subyacente": 4.041
+  },
+  {
+   "f": "2021-04",
+   "base": 0.206,
+   "expectativas": 0.566,
+   "actividad": -0.347,
+   "tipo de cambio": 0.449,
+   "costos externos": -0.56,
+   "impuestos": 0.005,
+   "no explicado": 0.731,
+   "subyacente": 4.049
+  },
+  {
+   "f": "2021-05",
+   "base": 0.206,
+   "expectativas": 0.566,
+   "actividad": -0.369,
+   "tipo de cambio": 0.338,
+   "costos externos": -0.357,
+   "impuestos": 0.005,
+   "no explicado": 0.886,
+   "subyacente": 4.275
+  },
+  {
+   "f": "2021-06",
+   "base": 0.206,
+   "expectativas": 0.567,
+   "actividad": -0.382,
+   "tipo de cambio": 0.235,
+   "costos externos": -0.117,
+   "impuestos": 0.004,
+   "no explicado": 0.964,
+   "subyacente": 4.476
+  },
+  {
+   "f": "2021-07",
+   "base": 0.206,
+   "expectativas": 0.567,
+   "actividad": -0.389,
+   "tipo de cambio": 0.111,
+   "costos externos": 0.152,
+   "impuestos": 0.004,
+   "no explicado": 0.905,
+   "subyacente": 4.556
+  },
+  {
+   "f": "2021-08",
+   "base": 0.206,
+   "expectativas": 0.568,
+   "actividad": -0.39,
+   "tipo de cambio": -0.01,
+   "costos externos": 0.449,
+   "impuestos": 0.004,
+   "no explicado": 0.84,
+   "subyacente": 4.666
+  },
+  {
+   "f": "2021-09",
+   "base": 0.206,
+   "expectativas": 0.569,
+   "actividad": -0.385,
+   "tipo de cambio": -0.101,
+   "costos externos": 0.741,
+   "impuestos": 0.003,
+   "no explicado": 0.774,
+   "subyacente": 4.806
+  },
+  {
+   "f": "2021-10",
+   "base": 0.206,
+   "expectativas": 0.569,
+   "actividad": -0.376,
+   "tipo de cambio": -0.162,
+   "costos externos": 1.017,
+   "impuestos": 0.003,
+   "no explicado": 0.804,
+   "subyacente": 5.061
+  },
+  {
+   "f": "2021-11",
+   "base": 0.206,
+   "expectativas": 0.572,
+   "actividad": -0.369,
+   "tipo de cambio": -0.19,
+   "costos externos": 1.293,
+   "impuestos": 0.003,
+   "no explicado": 0.998,
+   "subyacente": 5.512
+  },
+  {
+   "f": "2021-12",
+   "base": 0.206,
+   "expectativas": 0.577,
+   "actividad": -0.365,
+   "tipo de cambio": -0.209,
+   "costos externos": 1.581,
+   "impuestos": 0.003,
+   "no explicado": 0.973,
+   "subyacente": 5.766
+  },
+  {
+   "f": "2022-01",
+   "base": 0.206,
+   "expectativas": 0.582,
+   "actividad": -0.363,
+   "tipo de cambio": -0.229,
+   "costos externos": 1.9,
+   "impuestos": 0.003,
+   "no explicado": 0.922,
+   "subyacente": 6.021
+  },
+  {
+   "f": "2022-02",
+   "base": 0.206,
+   "expectativas": 0.587,
+   "actividad": -0.361,
+   "tipo de cambio": -0.259,
+   "costos externos": 2.229,
+   "impuestos": 0.003,
+   "no explicado": 0.981,
+   "subyacente": 6.384
+  },
+  {
+   "f": "2022-03",
+   "base": 0.206,
+   "expectativas": 0.593,
+   "actividad": -0.36,
+   "tipo de cambio": -0.27,
+   "costos externos": 2.576,
+   "impuestos": 0.002,
+   "no explicado": 0.813,
+   "subyacente": 6.56
+  },
+  {
+   "f": "2022-04",
+   "base": 0.206,
+   "expectativas": 0.6,
+   "actividad": -0.357,
+   "tipo de cambio": -0.255,
+   "costos externos": 2.924,
+   "impuestos": 0.002,
+   "no explicado": 0.847,
+   "subyacente": 6.967
+  },
+  {
+   "f": "2022-05",
+   "base": 0.206,
+   "expectativas": 0.607,
+   "actividad": -0.349,
+   "tipo de cambio": -0.251,
+   "costos externos": 3.196,
+   "impuestos": 0.002,
+   "no explicado": 0.618,
+   "subyacente": 7.029
+  },
+  {
+   "f": "2022-06",
+   "base": 0.206,
+   "expectativas": 0.617,
+   "actividad": -0.336,
+   "tipo de cambio": -0.253,
+   "costos externos": 3.405,
+   "impuestos": 0.002,
+   "no explicado": 0.586,
+   "subyacente": 7.227
+  },
+  {
+   "f": "2022-07",
+   "base": 0.206,
+   "expectativas": 0.63,
+   "actividad": -0.317,
+   "tipo de cambio": -0.237,
+   "costos externos": 3.581,
+   "impuestos": 0.002,
+   "no explicado": 0.509,
+   "subyacente": 7.373
+  },
+  {
+   "f": "2022-08",
+   "base": 0.206,
+   "expectativas": 0.641,
+   "actividad": -0.294,
+   "tipo de cambio": -0.225,
+   "costos externos": 3.708,
+   "impuestos": 0.002,
+   "no explicado": 0.704,
+   "subyacente": 7.742
+  },
+  {
+   "f": "2022-09",
+   "base": 0.206,
+   "expectativas": 0.656,
+   "actividad": -0.266,
+   "tipo de cambio": -0.211,
+   "costos externos": 3.812,
+   "impuestos": 0.002,
+   "no explicado": 0.758,
+   "subyacente": 7.955
+  },
+  {
+   "f": "2022-10",
+   "base": 0.206,
+   "expectativas": 0.673,
+   "actividad": -0.235,
+   "tipo de cambio": -0.211,
+   "costos externos": 3.905,
+   "impuestos": 0.001,
+   "no explicado": 0.748,
+   "subyacente": 8.088
+  },
+  {
+   "f": "2022-11",
+   "base": 0.206,
+   "expectativas": 0.689,
+   "actividad": -0.202,
+   "tipo de cambio": -0.242,
+   "costos externos": 3.963,
+   "impuestos": 0.001,
+   "no explicado": 0.757,
+   "subyacente": 8.172
+  },
+  {
+   "f": "2022-12",
+   "base": 0.206,
+   "expectativas": 0.705,
+   "actividad": -0.171,
+   "tipo de cambio": -0.278,
+   "costos externos": 3.976,
+   "impuestos": 0.001,
+   "no explicado": 0.577,
+   "subyacente": 8.016
+  },
+  {
+   "f": "2023-01",
+   "base": 0.206,
+   "expectativas": 0.72,
+   "actividad": -0.138,
+   "tipo de cambio": -0.327,
+   "costos externos": 3.922,
+   "impuestos": 0.001,
+   "no explicado": 0.731,
+   "subyacente": 8.115
+  },
+  {
+   "f": "2023-02",
+   "base": 0.206,
+   "expectativas": 0.734,
+   "actividad": -0.105,
+   "tipo de cambio": -0.38,
+   "costos externos": 3.813,
+   "impuestos": 0.001,
+   "no explicado": 0.699,
+   "subyacente": 7.968
+  },
+  {
+   "f": "2023-03",
+   "base": 0.206,
+   "expectativas": 0.747,
+   "actividad": -0.072,
+   "tipo de cambio": -0.439,
+   "costos externos": 3.649,
+   "impuestos": 0.001,
+   "no explicado": 0.686,
+   "subyacente": 7.777
+  },
+  {
+   "f": "2023-04",
+   "base": 0.206,
+   "expectativas": 0.758,
+   "actividad": -0.039,
+   "tipo de cambio": -0.5,
+   "costos externos": 3.437,
+   "impuestos": 0.001,
+   "no explicado": 0.527,
+   "subyacente": 7.389
+  },
+  {
+   "f": "2023-05",
+   "base": 0.206,
+   "expectativas": 0.767,
+   "actividad": -0.01,
+   "tipo de cambio": -0.561,
+   "costos externos": 3.22,
+   "impuestos": 0.001,
+   "no explicado": 0.504,
+   "subyacente": 7.126
+  },
+  {
+   "f": "2023-06",
+   "base": 0.206,
+   "expectativas": 0.774,
+   "actividad": 0.015,
+   "tipo de cambio": -0.637,
+   "costos externos": 2.998,
+   "impuestos": 0.001,
+   "no explicado": 0.304,
+   "subyacente": 6.66
+  },
+  {
+   "f": "2023-07",
+   "base": 0.206,
+   "expectativas": 0.778,
+   "actividad": 0.036,
+   "tipo de cambio": -0.738,
+   "costos externos": 2.764,
+   "impuestos": 0.001,
+   "no explicado": 0.381,
+   "subyacente": 6.429
+  },
+  {
+   "f": "2023-08",
+   "base": 0.206,
+   "expectativas": 0.783,
+   "actividad": 0.054,
+   "tipo de cambio": -0.829,
+   "costos externos": 2.551,
+   "impuestos": 0.001,
+   "no explicado": 0.14,
+   "subyacente": 5.905
+  },
+  {
+   "f": "2023-09",
+   "base": 0.206,
+   "expectativas": 0.785,
+   "actividad": 0.069,
+   "tipo de cambio": -0.916,
+   "costos externos": 2.327,
+   "impuestos": 0.001,
+   "no explicado": 0.126,
+   "subyacente": 5.597
+  },
+  {
+   "f": "2023-10",
+   "base": 0.206,
+   "expectativas": 0.782,
+   "actividad": 0.082,
+   "tipo de cambio": -0.986,
+   "costos externos": 2.1,
+   "impuestos": 0.001,
+   "no explicado": 0.172,
+   "subyacente": 5.357
+  },
+  {
+   "f": "2023-11",
+   "base": 0.206,
+   "expectativas": 0.78,
+   "actividad": 0.095,
+   "tipo de cambio": -1.046,
+   "costos externos": 1.878,
+   "impuestos": 0.001,
+   "no explicado": 0.256,
+   "subyacente": 5.169
+  },
+  {
+   "f": "2023-12",
+   "base": 0.206,
+   "expectativas": 0.775,
+   "actividad": 0.109,
+   "tipo de cambio": -1.108,
+   "costos externos": 1.673,
+   "impuestos": 0.001,
+   "no explicado": 0.307,
+   "subyacente": 4.963
+  },
+  {
+   "f": "2024-01",
+   "base": 0.206,
+   "expectativas": 0.774,
+   "actividad": 0.122,
+   "tipo de cambio": -1.148,
+   "costos externos": 1.493,
+   "impuestos": 0.001,
+   "no explicado": 0.208,
+   "subyacente": 4.654
+  },
+  {
+   "f": "2024-02",
+   "base": 0.206,
+   "expectativas": 0.769,
+   "actividad": 0.136,
+   "tipo de cambio": -1.177,
+   "costos externos": 1.326,
+   "impuestos": 0.001,
+   "no explicado": 0.278,
+   "subyacente": 4.538
+  },
+  {
+   "f": "2024-03",
+   "base": 0.206,
+   "expectativas": 0.766,
+   "actividad": 0.149,
+   "tipo de cambio": -1.204,
+   "costos externos": 1.163,
+   "impuestos": 0.0,
+   "no explicado": 0.371,
+   "subyacente": 4.45
+  },
+  {
+   "f": "2024-04",
+   "base": 0.206,
+   "expectativas": 0.763,
+   "actividad": 0.16,
+   "tipo de cambio": -1.228,
+   "costos externos": 1.004,
+   "impuestos": 0.0,
+   "no explicado": 0.369,
+   "subyacente": 4.273
+  },
+  {
+   "f": "2024-05",
+   "base": 0.206,
+   "expectativas": 0.76,
+   "actividad": 0.169,
+   "tipo de cambio": -1.238,
+   "costos externos": 0.845,
+   "impuestos": 0.0,
+   "no explicado": 0.38,
+   "subyacente": 4.123
+  },
+  {
+   "f": "2024-06",
+   "base": 0.206,
+   "expectativas": 0.757,
+   "actividad": 0.178,
+   "tipo de cambio": -1.194,
+   "costos externos": 0.702,
+   "impuestos": 0.0,
+   "no explicado": 0.392,
+   "subyacente": 4.042
+  },
+  {
+   "f": "2024-07",
+   "base": 0.206,
+   "expectativas": 0.755,
+   "actividad": 0.186,
+   "tipo de cambio": -1.128,
+   "costos externos": 0.557,
+   "impuestos": 0.0,
+   "no explicado": 0.392,
+   "subyacente": 3.968
+  },
+  {
+   "f": "2024-08",
+   "base": 0.206,
+   "expectativas": 0.753,
+   "actividad": 0.193,
+   "tipo de cambio": -1.035,
+   "costos externos": 0.401,
+   "impuestos": 0.0,
+   "no explicado": 0.401,
+   "subyacente": 3.918
+  },
+  {
+   "f": "2024-09",
+   "base": 0.206,
+   "expectativas": 0.751,
+   "actividad": 0.198,
+   "tipo de cambio": -0.927,
+   "costos externos": 0.265,
+   "impuestos": 0.0,
+   "no explicado": 0.345,
+   "subyacente": 3.838
+  },
+  {
+   "f": "2024-10",
+   "base": 0.206,
+   "expectativas": 0.748,
+   "actividad": 0.202,
+   "tipo de cambio": -0.832,
+   "costos externos": 0.141,
+   "impuestos": 0.0,
+   "no explicado": 0.267,
+   "subyacente": 3.733
+  },
+  {
+   "f": "2024-11",
+   "base": 0.206,
+   "expectativas": 0.746,
+   "actividad": 0.205,
+   "tipo de cambio": -0.702,
+   "costos externos": 0.025,
+   "impuestos": 0.0,
+   "no explicado": 0.035,
+   "subyacente": 3.515
+  },
+  {
+   "f": "2024-12",
+   "base": 0.206,
+   "expectativas": 0.744,
+   "actividad": 0.207,
+   "tipo de cambio": -0.574,
+   "costos externos": -0.087,
+   "impuestos": 0.0,
+   "no explicado": 0.088,
+   "subyacente": 3.585
+  },
+  {
+   "f": "2025-01",
+   "base": 0.206,
+   "expectativas": 0.743,
+   "actividad": 0.208,
+   "tipo de cambio": -0.437,
+   "costos externos": -0.192,
+   "impuestos": 0.0,
+   "no explicado": 0.068,
+   "subyacente": 3.595
+  },
+  {
+   "f": "2025-02",
+   "base": 0.206,
+   "expectativas": 0.742,
+   "actividad": 0.207,
+   "tipo de cambio": -0.304,
+   "costos externos": -0.277,
+   "impuestos": 0.0,
+   "no explicado": 0.008,
+   "subyacente": 3.582
+  },
+  {
+   "f": "2025-03",
+   "base": 0.206,
+   "expectativas": 0.74,
+   "actividad": 0.204,
+   "tipo de cambio": -0.163,
+   "costos externos": -0.349,
+   "impuestos": 0.0,
+   "no explicado": -0.062,
+   "subyacente": 3.577
+  },
+  {
+   "f": "2025-04",
+   "base": 0.206,
+   "expectativas": 0.739,
+   "actividad": 0.202,
+   "tipo de cambio": -0.016,
+   "costos externos": -0.415,
+   "impuestos": 0.0,
+   "no explicado": 0.142,
+   "subyacente": 3.857
+  },
+  {
+   "f": "2025-05",
+   "base": 0.206,
+   "expectativas": 0.737,
+   "actividad": 0.199,
+   "tipo de cambio": 0.112,
+   "costos externos": -0.471,
+   "impuestos": 0.0,
+   "no explicado": 0.197,
+   "subyacente": 3.979
+  },
+  {
+   "f": "2025-06",
+   "base": 0.206,
+   "expectativas": 0.735,
+   "actividad": 0.194,
+   "tipo de cambio": 0.181,
+   "costos externos": -0.529,
+   "impuestos": 0.0,
+   "no explicado": 0.367,
+   "subyacente": 4.154
+  },
+  {
+   "f": "2025-07",
+   "base": 0.206,
+   "expectativas": 0.733,
+   "actividad": 0.19,
+   "tipo de cambio": 0.233,
+   "costos externos": -0.559,
+   "impuestos": 0.0,
+   "no explicado": 0.341,
+   "subyacente": 4.144
+  },
+  {
+   "f": "2025-08",
+   "base": 0.206,
+   "expectativas": 0.731,
+   "actividad": 0.184,
+   "tipo de cambio": 0.242,
+   "costos externos": -0.568,
+   "impuestos": 0.0,
+   "no explicado": 0.345,
+   "subyacente": 4.14
+  },
+  {
+   "f": "2025-09",
+   "base": 0.206,
+   "expectativas": 0.729,
+   "actividad": 0.179,
+   "tipo de cambio": 0.22,
+   "costos externos": -0.573,
+   "impuestos": 0.0,
+   "no explicado": 0.429,
+   "subyacente": 4.189
+  },
+  {
+   "f": "2025-10",
+   "base": 0.206,
+   "expectativas": 0.728,
+   "actividad": 0.172,
+   "tipo de cambio": 0.19,
+   "costos externos": -0.577,
+   "impuestos": 0.0,
+   "no explicado": 0.476,
+   "subyacente": 4.194
+  },
+  {
+   "f": "2025-11",
+   "base": 0.206,
+   "expectativas": 0.727,
+   "actividad": 0.164,
+   "tipo de cambio": 0.125,
+   "costos externos": -0.586,
+   "impuestos": 0.0,
+   "no explicado": 0.7,
+   "subyacente": 4.335
+  },
+  {
+   "f": "2025-12",
+   "base": 0.206,
+   "expectativas": 0.726,
+   "actividad": 0.157,
+   "tipo de cambio": 0.054,
+   "costos externos": -0.597,
+   "impuestos": 0.0,
+   "no explicado": 0.689,
+   "subyacente": 4.234
+  },
+  {
+   "f": "2026-01",
+   "base": 0.206,
+   "expectativas": 0.725,
+   "actividad": 0.149,
+   "tipo de cambio": -0.045,
+   "costos externos": -0.597,
+   "impuestos": 0.0,
+   "no explicado": 0.981,
+   "subyacente": 4.42
+  },
+  {
+   "f": "2026-02",
+   "base": 0.206,
+   "expectativas": 0.726,
+   "actividad": 0.142,
+   "tipo de cambio": -0.156,
+   "costos externos": -0.607,
+   "impuestos": 0.0,
+   "no explicado": 1.088,
+   "subyacente": 4.399
+  },
+  {
+   "f": "2026-03",
+   "base": 0.206,
+   "expectativas": 0.727,
+   "actividad": 0.134,
+   "tipo de cambio": -0.261,
+   "costos externos": -0.602,
+   "impuestos": 0.0,
+   "no explicado": 1.149,
+   "subyacente": 4.353
+  },
+  {
+   "f": "2026-04",
+   "base": 0.206,
+   "expectativas": 0.73,
+   "actividad": 0.127,
+   "tipo de cambio": -0.379,
+   "costos externos": -0.57,
+   "impuestos": 0.0,
+   "no explicado": 1.06,
+   "subyacente": 4.173
+  },
+  {
+   "f": "2026-05",
+   "base": 0.206,
+   "expectativas": 0.732,
+   "actividad": 0.12,
+   "tipo de cambio": -0.487,
+   "costos externos": -0.528,
+   "impuestos": 0.0,
+   "no explicado": 1.058,
+   "subyacente": 4.101
+  },
+  {
+   "f": "2026-06",
+   "base": 0.206,
+   "expectativas": 0.735,
+   "actividad": 0.113,
+   "tipo de cambio": -0.568,
+   "costos externos": -0.473,
+   "impuestos": 0.0,
+   "no explicado": 0.939,
+   "subyacente": 3.952
+  },
+  {
+   "f": "2026-07",
+   "base": 0.206,
+   "expectativas": 0.737,
+   "actividad": 0.107,
+   "tipo de cambio": -0.635,
+   "costos externos": -0.434,
+   "impuestos": 0.0,
+   "no explicado": 0.892,
+   "subyacente": 3.873
+  },
+  {
+   "f": "2026-08",
+   "base": 0.206,
+   "expectativas": 0.74,
+   "actividad": 0.101,
+   "tipo de cambio": -0.693,
+   "costos externos": -0.401,
+   "impuestos": 0.0,
+   "no explicado": 0.857,
+   "subyacente": 3.81
+  },
+  {
+   "f": "2026-09",
+   "base": 0.206,
+   "expectativas": 0.743,
+   "actividad": 0.097,
+   "tipo de cambio": -0.739,
+   "costos externos": -0.362,
+   "impuestos": 0.0,
+   "no explicado": 0.736,
+   "subyacente": 3.68
+  },
+  {
+   "f": "2026-10",
+   "base": 0.206,
+   "expectativas": 0.744,
+   "actividad": 0.094,
+   "tipo de cambio": -0.753,
+   "costos externos": -0.321,
+   "impuestos": 0.0,
+   "no explicado": 0.761,
+   "subyacente": 3.731
+  },
+  {
+   "f": "2026-11",
+   "base": 0.206,
+   "expectativas": 0.747,
+   "actividad": 0.092,
+   "tipo de cambio": -0.747,
+   "costos externos": -0.269,
+   "impuestos": 0.0,
+   "no explicado": 0.554,
+   "subyacente": 3.583
+  }
+ ]
+}

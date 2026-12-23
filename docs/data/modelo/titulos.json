@@ -1,0 +1,28 @@
+{
+ "titulos": {
+  "SF61745": "Tasa objetivo",
+  "SF43718": "Tipo de cambio Pesos por dólar E.U.A. Tipo de cambio para solventar obligaciones denominadas en moneda extranjera Fecha de determinación (FIX)",
+  "SF43936": "Valores gubernamentales Resultados de la subasta semanal Tasa de rendimiento Cetes a 28 días",
+  "SR17692": "Indicador global de la actividad económica (IGAE) Base 2018 Serie original Total",
+  "SP1": "IPC Por objeto del gasto Nacional I n d i c e G e n e r a l",
+  "SP74627": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Mercancías Mercancías no Alimenticias",
+  "SP74626": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Mercancías",
+  "SP74628": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Servicios",
+  "SP74629": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Servicios Otros Servicios",
+  "SP74625": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente",
+  "SP74633": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Mercancías",
+  "SP74630": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente",
+  "SP74631": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente Energéticos y Tarifas Autorizadas por el Gobierno",
+  "SP74634": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Mercancías Mercancías no Alimenticias",
+  "SP74632": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente",
+  "SP74638": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente Energéticos y Tarifas Autorizadas por el Gobierno",
+  "SP74639": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente Energéticos y Tarifas Autorizadas por el Gobierno Tarifas Autorizadas por el Gobierno",
+  "SP74636": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Servicios Otros Servicios",
+  "SP74637": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente",
+  "SP74635": "Subíndices subyacente y complementarios Precios al consumidor (INPC) Subyacente Servicios",
+  "SP74640": "Subíndices subyacente y complementarios Precios al consumidor (INPC) No Subyacente Energéticos y Tarifas Autorizadas por el Gobierno Tarifas Autorizadas por el Gobierno"
+ },
+ "avisos": [
+  "Banxico ['SP74620', 'SP74621', 'SP74622', 'SP74623', 'SP74624']: HTTPError"
+ ]
+}

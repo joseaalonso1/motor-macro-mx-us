@@ -21,6 +21,7 @@ jobs:
         env:
           BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      - run: python -m motor.modelos.traspaso
       - run: |
           git config user.name "motor-macro"
           git config user.email "motor-macro@users.noreply.github.com"

@@ -16,6 +16,8 @@ Motor diario de datos de tasas de México y Estados Unidos. Corre en GitHub Acti
 
 **Quincena y sorpresa.** `quincena` trae la inflación de la última quincena (INEGI) y su diferencia contra lo esperado. La encuesta de Banxico pregunta por el mes, no por la quincena: su media se usa para el mes completo. El consenso quincenal es la mediana de la Encuesta Citi, que no tiene API, y se captura a mano en `CONSENSO_QUINCENA`; sin captura, la sorpresa queda vacía.
 
+**Modelo de traspaso cambiario (en validación).** `motor/modelos/traspaso.py` estima cuánto pasa a los precios una depreciación del peso de origen externo: proyecciones locales con el dólar contra economías avanzadas como instrumento, desde julio de 2001. Salida en `docs/data/modelo/traspaso.json`. El instrumento es débil a 12 meses, por lo que se reportan intervalos de Anderson y Rubin; no alimenta los widgets.
+
 ## Fuentes
 
 | Fuente | Datos | Llave |

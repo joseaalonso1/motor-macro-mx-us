@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T18:35:40Z",
+ "actualizado": "2026-12-23T18:37:53Z",
  "demo": false,
  "percentiles": {
   "vol_3m": {
@@ -5590,7 +5590,12 @@
    "mediana": 0.76,
    "sorpresa": 0.04,
    "error_tipico": 0.09,
-   "fuente_esperado": "Encuesta de Banxico, media"
+   "fuente_esperado": "Encuesta de Banxico, media",
+   "subyacente": {
+    "mensual": 0.04,
+    "esperado": 0.11,
+    "sorpresa": -0.07
+   }
   },
   "en_curso": {
    "mes": "2026-12",

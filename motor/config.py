@@ -53,7 +53,8 @@ INEGI.update({
     "910399": ("inpc_m", (-5, 10)), "910400": ("inpc_sub_m", (-5, 10)),                                             # variación mensual
 })
 # Encuesta de Banxico: inflación mensual que esperan los analistas para el mes en curso (t) y el siguiente (t+1)
-BANXICO_INFL_EXPECT = {"SR14222": ("esp_m_t0", "(mes t) media"), "SR14223": ("esp_m_t0_mediana", "(mes t) mediana"), "SR14229": ("esp_m_t1", "(mes t+1) media")}
+BANXICO_INFL_EXPECT = {"SR14222": ("esp_m_t0", "(mes t) media"), "SR14223": ("esp_m_t0_mediana", "(mes t) mediana"), "SR14229": ("esp_m_t1", "(mes t+1) media"),
+                       "SR14313": ("esp_sub_m_t0", "subyacente para el mes en curso (mes t) media")}
 # Consenso de la quincena, variación quincenal general y subyacente. Banxico no pregunta por quincenas; Citi sí, pero no tiene API:
 # se captura a mano (mediana) con la fecha de su encuesta. Sin captura, el motor no inventa la sorpresa.
 CONSENSO_QUINCENA = {"2026-12-01": (0.34, 0.36, "Encuesta Citi, 16 dic 2026")}

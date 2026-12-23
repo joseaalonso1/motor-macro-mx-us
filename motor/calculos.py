@@ -322,6 +322,8 @@ def quincena(largo):
         f, d = par.index[-1], par.iloc[-1]; err = (par["d"] - par["e"]).iloc[-25:-1].abs()
         sal["mes"] = {"fecha": f.strftime("%Y-%m-%d"), "mensual": r2(d["d"]), "esperado": r2(d["e"]), "mediana": r2(em.get(f)), "sorpresa": r2(d["d"] - d["e"]),
                       "error_tipico": r2(err.mean()) if len(err) >= 12 else None, "fuente_esperado": "Encuesta de Banxico, media"}
+        sm, se = s("inpc_sub_m").get(f), s("esp_sub_m_t0").get(f)
+        if sm is not None and se is not None: sal["mes"]["subyacente"] = {"mensual": r2(sm), "esperado": r2(se), "sorpresa": r2(sm - se)}
     # Mes en curso, solo con su primera quincena: inflación mensual si la segunda no cambia, y la que haría falta para cumplir la encuesta
     ini = pd.Timestamp(u.year, u.month, 1); base = im.get(ini - pd.DateOffset(months=1))
     esp = e0.get(ini) if ini in e0.index else e1.get(ini - pd.DateOffset(months=1))

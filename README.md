@@ -14,6 +14,8 @@ Motor diario de datos de tasas de México y Estados Unidos. Corre en GitHub Acti
 
 **Inflación por componente.** General, subyacente y no subyacente. En México la no subyacente es de Banxico (SP74665). En EUA es una estimación propia: alimentos y energía ponderados por su importancia relativa en el CPI. Las definiciones difieren: la subyacente de EUA excluye todos los alimentos y la de México solo los agropecuarios.
 
+**Quincena y sorpresa.** `quincena` trae la inflación de la última quincena (INEGI) y su diferencia contra lo esperado. La encuesta de Banxico pregunta por el mes, no por la quincena: su media se usa para el mes completo. El consenso quincenal es la mediana de la Encuesta Citi, que no tiene API, y se captura a mano en `CONSENSO_QUINCENA`; sin captura, la sorpresa queda vacía.
+
 ## Fuentes
 
 | Fuente | Datos | Llave |

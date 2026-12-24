@@ -1,55 +1,6 @@
 [
  {
   "fuente": "Banxico",
-  "clave": "SR17692",
-  "alias": "igae_indice",
-  "titulo": "Indicador global de la actividad económica (IGAE) Base 2018 Serie original Total",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SP30578",
-  "alias": "inflacion_anual",
-  "titulo": "Índice Nacional de Precios al consumidor variación anual",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SF43945",
-  "alias": "cetes_364",
-  "titulo": "Valores gubernamentales Resultados de la subasta semanal Tasa de rendimiento Cetes a 364 días",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SF44071",
-  "alias": "bono_m_10",
-  "titulo": "Valores Gubernamentales Resultados de la subasta semanal Tasa de rendimiento Bono tasa fija 10 años",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SP74665",
-  "alias": "no_subyacente_anual",
-  "titulo": "Inflación No subyacente (nueva definición) Anual",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SF331451",
-  "alias": "tiie_fondeo",
-  "titulo": "TIIE de Fondeo a Un Día Hábil Bancario, Mediana ponderada por volumen",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SF43924",
-  "alias": "udibono_10",
-  "titulo": "Valores gubernamentales Resultados de la subasta semanal Tasa de rendimiento Udibonos a 10 años (real)",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
   "clave": "SR14195",
   "alias": "expect_infl_12m",
   "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de Inflación para los Próximos 12 Meses (mes t) Cifras en por ciento Inflación general Para los próximos 12 meses (mes t) Mediana",
@@ -64,13 +15,6 @@
  },
  {
   "fuente": "Banxico",
-  "clave": "SF43936",
-  "alias": "cetes_28",
-  "titulo": "Valores gubernamentales Resultados de la subasta semanal Tasa de rendimiento Cetes a 28 días",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
   "clave": "SF43718",
   "alias": "fix",
   "titulo": "Tipo de cambio Pesos por dólar E.U.A. Tipo de cambio para solventar obligaciones denominadas en moneda extranjera Fecha de determinación (FIX)",
@@ -78,9 +22,65 @@
  },
  {
   "fuente": "Banxico",
+  "clave": "SR17692",
+  "alias": "igae_indice",
+  "titulo": "Indicador global de la actividad económica (IGAE) Base 2018 Serie original Total",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SF43945",
+  "alias": "cetes_364",
+  "titulo": "Valores gubernamentales Resultados de la subasta semanal Tasa de rendimiento Cetes a 364 días",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SF43936",
+  "alias": "cetes_28",
+  "titulo": "Valores gubernamentales Resultados de la subasta semanal Tasa de rendimiento Cetes a 28 días",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SF331451",
+  "alias": "tiie_fondeo",
+  "titulo": "TIIE de Fondeo a Un Día Hábil Bancario, Mediana ponderada por volumen",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
   "clave": "SF61745",
   "alias": "tasa_objetivo",
   "titulo": "Tasa objetivo",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SF44071",
+  "alias": "bono_m_10",
+  "titulo": "Valores Gubernamentales Resultados de la subasta semanal Tasa de rendimiento Bono tasa fija 10 años",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SF43924",
+  "alias": "udibono_10",
+  "titulo": "Valores gubernamentales Resultados de la subasta semanal Tasa de rendimiento Udibonos a 10 años (real)",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SP74665",
+  "alias": "no_subyacente_anual",
+  "titulo": "Inflación No subyacente (nueva definición) Anual",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SP30578",
+  "alias": "inflacion_anual",
+  "titulo": "Índice Nacional de Precios al consumidor variación anual",
   "valida": true
  },
  {
@@ -99,9 +99,9 @@
  },
  {
   "fuente": "Banxico",
-  "clave": "SR14726",
-  "alias": "tasa_baja_t1",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Siguiente trimestre (trimestre t+1) Por debajo de la tasa objetivo",
+  "clave": "SR14728",
+  "alias": "tasa_igual_t2",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de dos trimestres (trimestre t+2) Igual a la tasa objetivo",
   "valida": true
  },
  {
@@ -113,30 +113,9 @@
  },
  {
   "fuente": "Banxico",
-  "clave": "SR14728",
-  "alias": "tasa_igual_t2",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Dentro de dos trimestres (trimestre t+2) Igual a la tasa objetivo",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
   "clave": "SR14725",
   "alias": "tasa_igual_t1",
   "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Siguiente trimestre (trimestre t+1) Igual a la tasa objetivo",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SR14723",
-  "alias": "tasa_baja_t0",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Trimestre actual (trimestre t) Por debajo de la tasa objetivo",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
-  "clave": "SR14721",
-  "alias": "tasa_sube_t0",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Trimestre actual (trimestre t) Por encima de la tasa objetivo",
   "valida": true
  },
  {
@@ -155,9 +134,37 @@
  },
  {
   "fuente": "Banxico",
+  "clave": "SR14723",
+  "alias": "tasa_baja_t0",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Trimestre actual (trimestre t) Por debajo de la tasa objetivo",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
   "clave": "SR14724",
   "alias": "tasa_sube_t1",
   "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Siguiente trimestre (trimestre t+1) Por encima de la tasa objetivo",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SR14721",
+  "alias": "tasa_sube_t0",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Trimestre actual (trimestre t) Por encima de la tasa objetivo",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SR14726",
+  "alias": "tasa_baja_t1",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Porcentaje de Analistas que Considera que la Tasa de Fondeo se Encontrará por Encima, en el Mismo Nivel o por Debajo de la Tasa Objetivo Vigente en cada Trimestre Cifras en por ciento Distribución porcentual de respuestas Siguiente trimestre (trimestre t+1) Por debajo de la tasa objetivo",
+  "valida": true
+ },
+ {
+  "fuente": "Banxico",
+  "clave": "SR14313",
+  "alias": "esp_sub_m_t0",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de Inflación Mensual Cifras en por ciento Inflación subyacente Para el mes en curso (mes t) Media",
   "valida": true
  },
  {
@@ -169,13 +176,6 @@
  },
  {
   "fuente": "Banxico",
-  "clave": "SR14229",
-  "alias": "esp_m_t1",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de Inflación Mensual Cifras en por ciento Inflación General Para el siguiente mes (mes t+1) Media",
-  "valida": true
- },
- {
-  "fuente": "Banxico",
   "clave": "SR14222",
   "alias": "esp_m_t0",
   "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de Inflación Mensual Cifras en por ciento Inflación General Para el mes en curso (mes t) Media",
@@ -183,9 +183,9 @@
  },
  {
   "fuente": "Banxico",
-  "clave": "SR14313",
-  "alias": "esp_sub_m_t0",
-  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de Inflación Mensual Cifras en por ciento Inflación subyacente Para el mes en curso (mes t) Media",
+  "clave": "SR14229",
+  "alias": "esp_m_t1",
+  "titulo": "Encuestas Sobre las Expectativas de los Especialistas en Economía del Sector Privado Expectativas de Inflación Mensual Cifras en por ciento Inflación General Para el siguiente mes (mes t+1) Media",
   "valida": true
  }
 ]

@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T19:02:44Z",
+ "actualizado": "2026-12-24T23:40:13Z",
  "demo": false,
  "percentiles": {
   "vol_3m": {
@@ -437,11 +437,11 @@
     },
     {
      "f": "2026-12-27",
-     "v": 4.155
+     "v": 4.135
     }
    ],
-   "valor": 4.156,
-   "percentil": 86,
+   "valor": 4.136,
+   "percentil": 85,
    "desde": "2019-01",
    "n": 994,
    "mediana": 1.496,
@@ -660,7 +660,7 @@
     },
     {
      "f": "2026-12-27",
-     "v": 0.395
+     "v": 0.393
     }
    ],
    "valor": 0.39,
@@ -1088,9 +1088,9 @@
    "nombre": "Fondeo a un día",
    "disponible": true,
    "mx": {
-    "valor": 6.28,
-    "fecha": "2026-12-23",
-    "valor_comparable": 6.28,
+    "valor": 6.35,
+    "fecha": "2026-12-24",
+    "valor_comparable": 6.35,
     "serie": "tiie_fondeo"
    },
    "us": {
@@ -1098,7 +1098,7 @@
     "fecha": "2026-12-23",
     "serie": "effr"
    },
-   "diferencial_pb": 214.0,
+   "diferencial_pb": 221.0,
    "historia": [
     {
      "f": "2026-08-21",
@@ -1458,7 +1458,7 @@
     },
     {
      "f": "2026-12-24",
-     "pb": 214.0
+     "pb": 221.0
     }
    ],
    "nota": "TIIE de fondeo contra EFFR"
@@ -1475,7 +1475,7 @@
    },
    "us": {
     "valor": 4.35,
-    "fecha": "2026-12-23",
+    "fecha": "2026-12-24",
     "serie": "ust_1m"
    },
    "diferencial_pb": 208.8,
@@ -1854,11 +1854,11 @@
     "serie": "cetes_364"
    },
    "us": {
-    "valor": 4.75,
-    "fecha": "2026-12-23",
+    "valor": 4.77,
+    "fecha": "2026-12-24",
     "serie": "ust_1a"
    },
-   "diferencial_pb": 237.8,
+   "diferencial_pb": 235.8,
    "historia": [
     {
      "f": "2026-02-19",
@@ -2218,7 +2218,7 @@
     },
     {
      "f": "2026-12-24",
-     "pb": 237.8
+     "pb": 235.8
     }
    ],
    "nota": "Cetes llevado de base 360 a base 365"
@@ -2234,11 +2234,11 @@
     "serie": "bono_m_10"
    },
    "us": {
-    "valor": 5.03,
-    "fecha": "2026-12-23",
+    "valor": 5.04,
+    "fecha": "2026-12-24",
     "serie": "ust_10"
    },
-   "diferencial_pb": 411.0,
+   "diferencial_pb": 410.0,
    "historia": [
     {
      "f": "2026-08-21",
@@ -2598,7 +2598,7 @@
     },
     {
      "f": "2026-12-24",
-     "pb": 411.0
+     "pb": 410.0
     }
    ],
    "nota": "Bono M: tasa de la última subasta, se publica cada 4 semanas"
@@ -2610,18 +2610,18 @@
    "fecha": "2026-12-17"
   },
   "us_tips_10": {
-   "valor": 2.86,
-   "fecha": "2026-12-23"
+   "valor": 2.87,
+   "fecha": "2026-12-24"
   },
-  "diferencial_pb": 166.0,
+  "diferencial_pb": 165.0,
   "breakeven_mx_10": 4.62,
   "breakeven_us_10": 2.17,
   "nota": "Breakeven incluye prima por riesgo inflacionario y por liquidez; no es expectativa pura"
  },
  "reales_encuesta": {
   "mx": 3.106,
-  "us": 2.259,
-  "diferencial_pb": 84.8,
+  "us": 2.278,
+  "diferencial_pb": 82.8,
   "insumos": {
    "cetes_364": {
     "valor": 7.03,
@@ -2632,8 +2632,8 @@
     "fecha": "2026-11-01"
    },
    "ust_1a": {
-    "valor": 4.75,
-    "fecha": "2026-12-23"
+    "valor": 4.77,
+    "fecha": "2026-12-24"
    },
    "spf_cpi_1a_us": {
     "valor": 2.4361,
@@ -2643,13 +2643,13 @@
   "nota": "Encuesta de Banxico (mensual) y SPF de Filadelfia (trimestral); horizontes no idénticos"
  },
  "carry": {
-  "diferencial_1a": 2.378,
+  "diferencial_1a": 2.358,
   "depreciacion": {
    "esperado": 19.4981,
    "horizonte_dias": 365,
    "anualizada": -1.778
   },
-  "carry_ex_ante": 4.156,
+  "carry_ex_ante": 4.136,
   "nota": "Sin cobertura. Por paridad cubierta, el carry cubierto es casi cero y no se calcula",
   "ajustado_fx": [
    {
@@ -2661,16 +2661,16 @@
    },
    {
     "plazo": "1 año",
-    "diferencial": 2.378,
+    "diferencial": 2.358,
     "depreciacion": -1.778,
-    "ajustado": 4.156,
+    "ajustado": 4.136,
     "fuente_fx": "encuesta Banxico"
    },
    {
     "plazo": "10 años",
-    "diferencial": 4.11,
+    "diferencial": 4.1,
     "depreciacion": 2.45,
-    "ajustado": 1.66,
+    "ajustado": 1.65,
     "fuente_fx": "breakevens, PPP relativa"
    }
   ]
@@ -2711,15 +2711,15 @@
    },
    "breakeven_10": {
     "valor": 2.17,
-    "fecha": "2026-12-23"
+    "fecha": "2026-12-24"
    }
   }
  },
  "ex_ante_politica": {
   "mx": {
-   "valor": 2.25,
-   "resta": 2.34,
-   "tasa": 6.24,
+   "valor": 2.26,
+   "resta": 2.35,
+   "tasa": 6.25,
    "expectativa": 3.9,
    "mes": "2026-12",
    "historia": [
@@ -3101,7 +3101,7 @@
     },
     {
      "m": "2026-12",
-     "v": 2.25
+     "v": 2.26
     }
    ]
   },

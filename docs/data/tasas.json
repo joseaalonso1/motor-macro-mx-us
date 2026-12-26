@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T23:30:36Z",
+ "actualizado": "2026-12-26T07:48:12Z",
  "demo": false,
  "percentiles": {
   "vol_3m": {
@@ -709,7 +709,7 @@
    "disponible": true,
    "mx": {
     "valor": 6.25,
-    "fecha": "2026-12-25",
+    "fecha": "2026-12-26",
     "valor_comparable": 6.25,
     "serie": "tasa_objetivo"
    },
